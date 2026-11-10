@@ -226,6 +226,9 @@ opt-in, so you only install the ones you need.
    bin/rails stimulus:manifest:update
    ```
 
+   Run `bin/rails generate flowbite_components:behavior --help` to list the
+   available components.
+
 2. Install [stimulus-use](https://stimulus-use.dev), which the controllers
    depend on:
 
