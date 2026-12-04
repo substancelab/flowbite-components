@@ -60,6 +60,6 @@ class FlowbiteComponents::Generators::BehaviorGeneratorTest < Rails::Generators:
   end
 
   def test_lists_available_behaviors
-    assert_equal ["drawer", "toast"], FlowbiteComponents::Generators::BehaviorGenerator.available_behaviors
+    assert_equal ["drawer", "modal", "toast"], FlowbiteComponents::Generators::BehaviorGenerator.available_behaviors
   end
 end
