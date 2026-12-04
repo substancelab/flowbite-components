@@ -1,17 +1,31 @@
 import { Controller } from '@hotwired/stimulus'
+import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom'
 
 const TRIGGER_CONTROLLER = 'flowbite--dropdown-trigger'
 
 // Shows and hides the menu of a Flowbite::Dropdown rendered with
 // behavior: :stimulus, the same way flowbite.js does.
 //
-// While shown, the menu is hidden again by clicking outside of it.
+// While shown, the menu is positioned next to the trigger that showed it
+// using Floating UI, flipping and shifting it to stay on screen, and is
+// hidden again by clicking outside of it.
+//
+// Position the menu using the placement value, ie:
+//
+//   data-flowbite--dropdown-placement-value="right-start"
 //
 // Show the menu from outside using the flowbite--dropdown-trigger controller,
 // which the button of the dropdown also uses.
 //
 // Dispatches flowbite--dropdown:show and flowbite--dropdown:hide.
+//
+// Requires @floating-ui/dom.
 export default class extends Controller {
+  static values = {
+    offset: { type: Number, default: 10 },
+    placement: { type: String, default: 'bottom' }
+  }
+
   connect () {
     this.handleOutsideClick = this.handleOutsideClick.bind(this)
 
@@ -36,12 +50,15 @@ export default class extends Controller {
     this.element.setAttribute('aria-hidden', 'true')
     this.visible = false
 
+    this.stopPositioning()
     document.body.removeEventListener('click', this.handleOutsideClick, true)
 
     this.dispatch('hide')
   }
 
-  show () {
+  // Shows the menu next to reference, the element that triggered it. Defaults
+  // to the button of the dropdown.
+  show (reference) {
     if (this.visible) return
 
     this.element.classList.add('block')
@@ -49,13 +66,20 @@ export default class extends Controller {
     this.element.removeAttribute('aria-hidden')
     this.visible = true
 
+    this.startPositioning(reference instanceof window.Element ? reference : this.defaultReference())
     document.body.addEventListener('click', this.handleOutsideClick, true)
 
     this.dispatch('show')
   }
 
-  toggle () {
-    this.visible ? this.hide() : this.show()
+  toggle (reference) {
+    this.visible ? this.hide() : this.show(reference)
+  }
+
+  // The element labelling the menu, which is the button of the dropdown
+  defaultReference () {
+    const labelledBy = this.element.querySelector('[aria-labelledby]')?.getAttribute('aria-labelledby')
+    return labelledBy && document.getElementById(labelledBy)
   }
 
   handleOutsideClick (event) {
@@ -72,5 +96,25 @@ export default class extends Controller {
 
     const controller = this.application.getControllerForElementAndIdentifier(trigger, TRIGGER_CONTROLLER)
     return !!controller && controller.flowbiteDropdownOutlets.includes(this)
+  }
+
+  startPositioning (reference) {
+    if (!reference) return
+
+    this.stopAutoUpdate = autoUpdate(reference, this.element, () => {
+      computePosition(reference, this.element, {
+        middleware: [offset(this.offsetValue), flip(), shift()],
+        placement: this.placementValue
+      }).then(({ x, y }) => {
+        Object.assign(this.element.style, { left: `${x}px`, position: 'absolute', top: `${y}px` })
+      })
+    })
+  }
+
+  stopPositioning () {
+    if (!this.stopAutoUpdate) return
+
+    this.stopAutoUpdate()
+    this.stopAutoUpdate = null
   }
 }

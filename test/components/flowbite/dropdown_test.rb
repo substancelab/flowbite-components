@@ -61,7 +61,7 @@ class Flowbite::DropdownTest < Minitest::Test
   def test_renders_stimulus_behavior
     render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button"))
 
-    assert_selector("div#user-menu.hidden.absolute[data-controller='flowbite--dropdown']")
+    assert_selector("div#user-menu.hidden[data-controller='flowbite--dropdown']")
     assert_selector("button#user-menu-button[aria-controls='user-menu'][data-controller='flowbite--dropdown-trigger'][data-action='click->flowbite--dropdown-trigger#toggle:prevent'][data-flowbite--dropdown-trigger-flowbite--dropdown-outlet='#user-menu']")
     assert_no_selector("[data-dropdown-toggle]")
   end
