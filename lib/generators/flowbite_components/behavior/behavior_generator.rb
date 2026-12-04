@@ -25,6 +25,14 @@ module FlowbiteComponents
           names.reject { |name| names.any? { |other| name.start_with?("#{other}_") } }.sort
         end
 
+        # @return [Array<String>] The npm packages imported by the controllers
+        #   for behavior besides Stimulus itself, ie ["stimulus-use"].
+        def dependencies_for(behavior)
+          controllers_for(behavior).flat_map { |name|
+            File.read(File.join(CONTROLLERS_PATH, "#{name}_controller.js")).scan(/^import .* from ['"]([^'"]+)['"]/).flatten
+          }.uniq - ["@hotwired/stimulus"]
+        end
+
         # @return [Array<String>] The names of the controllers for behavior,
         #   ie ["drawer", "drawer_trigger"].
         def controllers_for(behavior)
@@ -64,16 +72,24 @@ module FlowbiteComponents
       end
 
       def show_dependencies
+        packages = behaviors.flat_map { |behavior| self.class.dependencies_for(behavior) }.uniq
+        return if packages.empty?
+
         say <<~TEXT
 
-          The flowbite-components Stimulus controllers require stimulus-use
-          (https://stimulus-use.dev). Add it to your application using either
+          The Stimulus controllers require #{packages.join(" and ")}. Add
+          #{packages.one? ? "it" : "them"} to your application using either
 
-            bin/importmap pin stimulus-use
+            bin/importmap pin #{packages.join(" ")}
 
           or
 
-            npm install stimulus-use
+            npm install #{packages.join(" ")}
+        TEXT
+      end
+
+      def show_manifest_update
+        say <<~TEXT
 
           If your application registers its Stimulus controllers in
           app/javascript/controllers/index.js, ie when using jsbundling-rails,

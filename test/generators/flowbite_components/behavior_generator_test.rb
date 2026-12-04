@@ -37,6 +37,32 @@ class FlowbiteComponents::Generators::BehaviorGeneratorTest < Rails::Generators:
     assert_match(/bin\/importmap pin stimulus-use/, output)
   end
 
+  def test_mentions_floating_ui_dependency_for_dropdown
+    output = run_generator ["dropdown"]
+
+    assert_match(/bin\/importmap pin @floating-ui\/dom/, output)
+    assert_no_match(/stimulus-use/, output)
+  end
+
+  def test_mentions_all_dependencies_once
+    output = run_generator ["toast", "dropdown", "toast"]
+
+    assert_match(/bin\/importmap pin stimulus-use @floating-ui\/dom$/, output)
+  end
+
+  def test_mentions_no_dependencies_for_drawer
+    output = run_generator ["drawer"]
+
+    assert_no_match(/importmap pin/, output)
+    assert_match(/bin\/rails stimulus:manifest:update/, output)
+  end
+
+  def test_dependencies_for
+    assert_equal ["stimulus-use"], FlowbiteComponents::Generators::BehaviorGenerator.dependencies_for("toast")
+    assert_equal ["@floating-ui/dom"], FlowbiteComponents::Generators::BehaviorGenerator.dependencies_for("dropdown")
+    assert_equal [], FlowbiteComponents::Generators::BehaviorGenerator.dependencies_for("drawer")
+  end
+
   def test_mentions_updating_stimulus_manifest
     output = run_generator ["toast"]
 
@@ -60,6 +86,6 @@ class FlowbiteComponents::Generators::BehaviorGeneratorTest < Rails::Generators:
   end
 
   def test_lists_available_behaviors
-    assert_equal ["drawer", "modal", "toast"], FlowbiteComponents::Generators::BehaviorGenerator.available_behaviors
+    assert_equal ["drawer", "dropdown", "modal", "toast"], FlowbiteComponents::Generators::BehaviorGenerator.available_behaviors
   end
 end
