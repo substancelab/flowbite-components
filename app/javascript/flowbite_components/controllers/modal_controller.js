@@ -24,10 +24,16 @@ export default class extends Controller {
   connect () {
     this.handleKeydown = this.handleKeydown.bind(this)
     this.handleOutsideClick = this.handleOutsideClick.bind(this)
+
+    // Hide before Turbo caches the page, so the snapshot doesn't include the
+    // backdrop
+    this.hide = this.hide.bind(this)
+    document.addEventListener('turbo:before-cache', this.hide)
   }
 
   disconnect () {
     this.hide()
+    document.removeEventListener('turbo:before-cache', this.hide)
   }
 
   hide () {
