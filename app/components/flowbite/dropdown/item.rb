@@ -21,7 +21,7 @@ module Flowbite
     class Item < ViewComponent::Base
       class << self
         def classes
-          ["block", "w-full", "px-4", "py-2", "text-left", "text-sm", "text-body", "hover:bg-neutral-tertiary-medium", "hover:text-heading"]
+          ["inline-flex", "items-center", "w-full", "p-2", "hover:bg-neutral-tertiary-medium", "hover:text-heading", "rounded"]
         end
       end
 

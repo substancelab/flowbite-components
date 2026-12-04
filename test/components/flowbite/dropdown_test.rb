@@ -23,6 +23,13 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_selector("ul[aria-labelledby='user-menu-button']")
   end
 
+  def test_renders_menu_with_flowbite_classes
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
+
+    assert_selector("div#user-menu.bg-neutral-primary-medium.border.border-default-medium.rounded-base.shadow-lg.w-44")
+    assert_selector("div#user-menu ul.p-2.text-sm.text-body.font-medium")
+  end
+
   def test_renders_menu_hidden_by_default
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
 
@@ -152,6 +159,12 @@ class Flowbite::Dropdown::ItemTest < Minitest::Test
 
     assert_component_rendered
     assert_selector("li a[href='/dashboard']", text: "Dashboard")
+  end
+
+  def test_renders_with_flowbite_classes
+    render_inline(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" }
+
+    assert_selector("a.inline-flex.items-center.w-full.p-2.rounded.hover\\:bg-neutral-tertiary-medium")
   end
 
   def test_renders_as_button_without_href

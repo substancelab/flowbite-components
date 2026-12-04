@@ -83,7 +83,7 @@ module Flowbite
 
     class << self
       def menu_classes
-        ["z-10", "hidden", "bg-neutral-primary-soft", "divide-y", "divide-default", "rounded-base", "shadow-lg", "w-44"]
+        ["z-10", "hidden", "bg-neutral-primary-medium", "border", "border-default-medium", "rounded-base", "shadow-lg", "w-44"]
       end
 
       # Returns HTML options for an element that shows, hides, or toggles
