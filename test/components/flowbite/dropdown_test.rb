@@ -103,6 +103,38 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_equal "click->flowbite--dropdown-trigger#toggle:prevent", options[:data][:action]
   end
 
+  def test_renders_no_placement_by_default
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button"))
+
+    assert_no_selector("[data-flowbite--dropdown-placement-value]")
+    assert_no_selector("[data-dropdown-placement]")
+  end
+
+  def test_renders_placement_for_flowbite_js
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", placement: :bottom_end))
+
+    assert_selector("button[data-dropdown-toggle='user-menu'][data-dropdown-placement='bottom-end']")
+  end
+
+  def test_renders_placement_with_stimulus_behavior
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button", placement: :bottom_start))
+
+    assert_selector("div#user-menu[data-flowbite--dropdown-placement-value='bottom-start']")
+    assert_no_selector("[data-dropdown-placement]")
+  end
+
+  def test_accepts_placement_as_string
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button", placement: "top_end"))
+
+    assert_selector("div#user-menu[data-flowbite--dropdown-placement-value='top-end']")
+  end
+
+  def test_raises_on_unsupported_placement
+    assert_raises(ArgumentError) do
+      Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", placement: :middle)
+    end
+  end
+
   def test_trigger_options
     options = Flowbite::Dropdown.trigger_options("user-menu", action: :show)
 
