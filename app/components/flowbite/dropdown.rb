@@ -24,34 +24,43 @@ module Flowbite
   # menu is positioned next to the element showing it using Floating UI,
   # which the controller requires, and is hidden by clicking outside of it.
   #
-  # @example Usage <%= render(Flowbite::Dropdown.new(id: "user-menu", label:
-  #   "Dropdown button")) do |dropdown| %> <% dropdown.with_item do %> <%=
-  #     render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" }
-  #       %> <% end %> <% dropdown.with_item do %> <%=
-  #     render(Flowbite::Dropdown::Item.new(href: "/settings")) { "Settings" }
-  #     %> <% end %> <% end %>
+  # @example Usage
+  #   <%= render(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button")) do |dropdown| %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
+  #     <% end %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/settings")) { "Settings" } %>
+  #     <% end %>
+  #   <% end %>
   #
-  # @example Using the bundled Stimulus controllers <%=
-  #   render(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label:
-  #     "Dropdown button")) do |dropdown| %> <% dropdown.with_item do %> <%=
-  #       render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard"
-  #     } %> <% end %> <% end %>
+  # @example Using the bundled Stimulus controllers
+  #   <%= render(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button")) do |dropdown| %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
+  #     <% end %>
+  #   <% end %>
   #
-  # @example Using a custom trigger <%= render(Flowbite::Dropdown.new(id:
-  #   "user-menu")) do |dropdown| %> <% dropdown.with_trigger do %> <%=
-  #     tag.button(**dropdown.trigger_options(class: "rounded-full", type:
-  #       "button")) do %> <%= render(Flowbite::Avatar.new(src: "/avatar.jpg"))
-  #         %> <% end %> <% end %> <% dropdown.with_item do %> <%=
-  #       render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard"
-  #     } %> <% end %> <% end %>
+  # @example Using a custom trigger
+  #   <%= render(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown| %>
+  #     <% dropdown.with_trigger do %>
+  #       <%= tag.button(**dropdown.trigger_options(class: "rounded-full", type: "button")) do %>
+  #         <%= render(Flowbite::Avatar.new(src: "/avatar.jpg")) %>
+  #       <% end %>
+  #     <% end %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
+  #     <% end %>
+  #   <% end %>
   #
   # @viewcomponent_slot [Flowbite::Dropdown::Item] items The items of the
-  #   dropdown menu. @viewcomponent_slot trigger The element showing and hiding
-  # the menu, rendered instead of the default button. Render it using
+  #   dropdown menu.
+  # @viewcomponent_slot trigger The element showing and hiding the menu,
+  #   rendered instead of the default button. Render it using
   #   {#trigger_options}.
   #
-  # @see https://flowbite.com/docs/components/dropdowns/ @lookbook_embed
-  # DropdownPreview
+  # @see https://flowbite.com/docs/components/dropdowns/
+  # @lookbook_embed DropdownPreview
   class Dropdown < ViewComponent::Base
     renders_many :items
     renders_one :trigger
