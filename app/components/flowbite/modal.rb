@@ -56,12 +56,6 @@ module Flowbite
     # The identifier of the Stimulus controller used with behavior: :stimulus.
     STIMULUS_CONTROLLER = "flowbite--modal"
 
-    # The identifier of the Stimulus controller for elements showing, hiding,
-    # or toggling the modal from outside.
-    STIMULUS_TRIGGER_CONTROLLER = "flowbite--modal-trigger"
-
-    TRIGGER_ACTIONS = [:hide, :show, :toggle].freeze
-
     class << self
       # Returns HTML options for an element outside the modal that shows,
       # hides, or toggles a modal rendered with behavior: :stimulus when
@@ -76,17 +70,7 @@ module Flowbite
       # @return [Hash] HTML options with the data attributes for the
       #   +flowbite--modal-trigger+ Stimulus controller.
       def trigger_options(id, action: :toggle)
-        unless TRIGGER_ACTIONS.include?(action)
-          raise ArgumentError, "Unsupported action #{action.inspect}, expected one of #{TRIGGER_ACTIONS.inspect}"
-        end
-
-        {
-          data: {
-            action: "#{STIMULUS_TRIGGER_CONTROLLER}##{action}",
-            controller: STIMULUS_TRIGGER_CONTROLLER,
-            "#{STIMULUS_TRIGGER_CONTROLLER}-#{STIMULUS_CONTROLLER}-outlet": Flowbite::Behavior.id_selector(id)
-          }
-        }
+        Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
       end
     end
 
