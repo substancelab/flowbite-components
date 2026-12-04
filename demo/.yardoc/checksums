@@ -14,7 +14,7 @@ app/components/flowbite/styles.rb 929c42e428ba5a8e16efacaae0f35380e2f5f95c
 app/components/flowbite/sidebar.rb 85033b602a098f3334b9b3e180239ef20a1b6f90
 app/components/flowbite/spinner.rb 5fa35e4203ce005cfcb56a269376f723a47dde43
 app/components/flowbite/behavior.rb 72282961b79c4b9c6fc63200cff5f7e06462b93e
-app/components/flowbite/dropdown.rb 65ac48311f76681733eebe6a93de3a17ce162633
+app/components/flowbite/dropdown.rb 7399e1817ac7dc566bbf497420b61b11b72d0507
 app/components/flowbite/progress.rb 51a2d8a0101e54cfa8abbdc5be7cef1fec329435
 app/components/flowbite/badge/dot.rb 0e899c005a5e95a6b15b5a60ce9c25706c8521a1
 app/components/flowbite/input/url.rb f1046824f9b06c8df8e0f567979321b82baac6fa
@@ -37,7 +37,7 @@ app/components/flowbite/rating/star.rb 2a2cdd8a490a42c956d3a5ebeed9a47ae84ae263
 app/components/flowbite/input/number.rb a33580788ad91308b85955fdb44d37883329dd4e
 app/components/flowbite/input/select.rb 9f1a6406efdda2e29d479117a35c2a924bd888c2
 app/components/flowbite/sidebar/item.rb 3685073dae64b356f8d5a71bdb80a9ffdd985e9c
-app/components/flowbite/dropdown/item.rb f4e5949970c085bf76ae35fa542ad3fad8a38abf
+app/components/flowbite/dropdown/item.rb b8b48f5d5d89aff5f0fe193b96c3a155975ecc70
 app/components/flowbite/button/outline.rb 2829cf352a03c00dd99a56a05181c4e1a6794d18
 app/components/flowbite/input/checkbox.rb 500f109206a47997bf2bc0732399297a92005dc0
 app/components/flowbite/input/password.rb 39a4c2bb2684a0a310175307bd1bdfd9c99c6cd1

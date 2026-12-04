@@ -4,13 +4,13 @@ module Flowbite
   class Dropdown
     # Renders an item in a dropdown menu.
     #
-    # If +href+ is given, the item renders as a link. Otherwise, it renders as
+    # If `href` is given, the item renders as a link. Otherwise, it renders as
     # a button, which is useful for items that trigger a JavaScript action or
     # submit a form.
     #
     # @param class [Array<String>] Additional CSS classes for the item element.
     # @param href [String] The URL for the item. If omitted, the item renders
-    #   as a +<button>+ instead of a link.
+    #   as a `<button>` instead of a link.
     # @param options [Hash] Additional HTML attributes for the item element.
     #
     # @example Link item
