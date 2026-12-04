@@ -64,6 +64,10 @@ class Flowbite::BehaviorTest < Minitest::Test
     assert_equal "#-\\31 ", Flowbite::Behavior.id_selector("-1")
   end
 
+  def test_id_selector_escapes_lone_hyphen
+    assert_equal "#\\-", Flowbite::Behavior.id_selector("-")
+  end
+
   def test_merge_data_tokens_adds_tokens
     result = Flowbite::Behavior.merge_data_tokens({id: "x"}, controller: "flowbite--toast")
 
