@@ -114,6 +114,12 @@ export default class extends Controller {
   startPositioning (reference) {
     if (!reference) return
 
+    // Floating UI measures the menu as positioned absolutely, so take it out
+    // of the flow before the first position is computed
+    if (!this.element.style.position) {
+      Object.assign(this.element.style, { left: '0', position: 'absolute', top: '0' })
+    }
+
     this.stopAutoUpdate = autoUpdate(reference, this.element, () => {
       computePosition(reference, this.element, {
         middleware: [offset(this.offsetValue), flip(), shift()],
