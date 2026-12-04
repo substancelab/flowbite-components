@@ -118,8 +118,9 @@ class Flowbite::ModalTest < Minitest::Test
 
   def test_trigger_options_toggle_by_default
     expected = {
+      aria: {controls: "terms"},
       data: {
-        action: "flowbite--modal-trigger#toggle",
+        action: "click->flowbite--modal-trigger#toggle:prevent",
         controller: "flowbite--modal-trigger",
         "flowbite--modal-trigger-flowbite--modal-outlet": "#terms"
       }
@@ -129,7 +130,7 @@ class Flowbite::ModalTest < Minitest::Test
   end
 
   def test_trigger_options_with_action
-    assert_equal "flowbite--modal-trigger#show", Flowbite::Modal.trigger_options("terms", action: :show)[:data][:action]
+    assert_equal "click->flowbite--modal-trigger#show:prevent", Flowbite::Modal.trigger_options("terms", action: :show)[:data][:action]
   end
 
   def test_trigger_options_raises_on_unknown_action
