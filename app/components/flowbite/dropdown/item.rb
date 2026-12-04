@@ -34,7 +34,7 @@ module Flowbite
       end
 
       def call
-        content_tag(:li) { render_link }
+        content_tag(:li) { render_item }
       end
 
       private
@@ -47,13 +47,13 @@ module Flowbite
         href.present?
       end
 
-      def render_link
-        link_options = {class: classes}.merge(options)
+      def render_item
+        item_options = {class: classes}.merge(options)
 
         if link?
-          content_tag(:a, content, href: href, **link_options)
+          content_tag(:a, content, href: href, **item_options)
         else
-          content_tag(:button, content, type: "button", **link_options)
+          content_tag(:button, content, type: "button", **item_options)
         end
       end
     end
