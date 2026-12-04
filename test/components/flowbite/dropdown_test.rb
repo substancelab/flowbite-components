@@ -112,6 +112,21 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_equal({id: "user-menu-button", class: "rounded-full", "data-dropdown-toggle": "user-menu"}, dropdown.trigger_options(class: "rounded-full"))
   end
 
+  def test_instance_trigger_options_keeps_id_labelling_menu
+    dropdown = Flowbite::Dropdown.new(id: "user-menu")
+
+    assert_equal "user-menu-button", dropdown.trigger_options(id: "custom")[:id]
+    assert_equal "user-menu-button", dropdown.trigger_options("id" => "custom")[:id]
+    refute dropdown.trigger_options("id" => "custom").key?("id")
+  end
+
+  def test_renders_button_labelling_menu_when_given_another_id
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", **{"id" => "custom"}))
+
+    assert_selector("button#user-menu-button")
+    assert_no_selector("#custom")
+  end
+
   def test_instance_trigger_options_with_stimulus_behavior
     dropdown = Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu")
     options = dropdown.trigger_options(data: {controller: "analytics"})

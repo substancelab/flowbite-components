@@ -163,10 +163,11 @@ module Flowbite
     #   <%= tag.button(**dropdown.trigger_options(class: "rounded-full", type: "button")) { "Open" } %>
     #
     # @param options [Hash] Additional HTML options for the element. Data
-    #   attributes are merged with those needed by the behavior.
+    #   attributes are merged with those needed by the behavior. The id of
+    #   the element is always `<id>-button`, as the menu is labelled by it.
     # @return [Hash] The HTML options for the trigger element.
     def trigger_options(options = {})
-      result = {id: button_id}.merge(options)
+      result = {id: button_id}.merge(options.except(:id, "id"))
       unless stimulus?
         result[:"data-dropdown-toggle"] = id
         result[:"data-dropdown-placement"] = placement_value if placement
