@@ -135,8 +135,10 @@ module Flowbite
     end
 
     # @return [Hash] The options for the default trigger {Flowbite::Button}.
+    #   The button doesn't submit surrounding forms, unless given another
+    #   `type`.
     def button_options
-      trigger_options(@button_options)
+      trigger_options({type: "button"}.merge(@button_options))
     end
 
     # @return [Hash] The HTML options for the menu element.

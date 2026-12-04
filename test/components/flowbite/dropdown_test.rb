@@ -36,6 +36,18 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_selector("div#user-menu.hidden")
   end
 
+  def test_renders_button_that_does_not_submit_forms
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
+
+    assert_selector("button#user-menu-button[type='button']")
+  end
+
+  def test_passes_button_type_to_trigger_button
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", type: "submit"))
+
+    assert_selector("button#user-menu-button[type='submit']")
+  end
+
   def test_passes_button_options_to_trigger_button
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", style: :secondary))
 
