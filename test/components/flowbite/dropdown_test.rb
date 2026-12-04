@@ -78,6 +78,31 @@ class Flowbite::DropdownTest < Minitest::Test
     end
   end
 
+  def test_renders_custom_trigger
+    render_inline(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown|
+      dropdown.with_trigger { "<a href='#' id='custom'>Open</a>".html_safe }
+    end
+
+    assert_selector("a#custom", text: "Open")
+    assert_no_selector("button")
+  end
+
+  def test_instance_trigger_options_without_behavior
+    dropdown = Flowbite::Dropdown.new(id: "user-menu")
+
+    assert_equal({id: "user-menu-button", class: "rounded-full", "data-dropdown-toggle": "user-menu"}, dropdown.trigger_options(class: "rounded-full"))
+  end
+
+  def test_instance_trigger_options_with_stimulus_behavior
+    dropdown = Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu")
+    options = dropdown.trigger_options(data: {controller: "analytics"})
+
+    assert_equal "user-menu-button", options[:id]
+    assert_equal({controls: "user-menu"}, options[:aria])
+    assert_equal "analytics flowbite--dropdown-trigger", options[:data][:controller]
+    assert_equal "click->flowbite--dropdown-trigger#toggle:prevent", options[:data][:action]
+  end
+
   def test_trigger_options
     options = Flowbite::Dropdown.trigger_options("user-menu", action: :show)
 

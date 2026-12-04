@@ -1,0 +1,20 @@
+<%= render(Flowbite::Dropdown.new(behavior: :stimulus, id: "custom-trigger-dropdown")) do |dropdown| %>
+  <% dropdown.with_trigger do %>
+    <%= tag.button(**dropdown.trigger_options(class: "rounded-full focus:ring-4 focus:ring-neutral-tertiary", type: "button")) do %>
+      <span class="sr-only">Open user menu</span>
+      <%= render(Flowbite::Avatar.new(alt: "User avatar", src: AvatarPreview::IMAGE_URL)) %>
+    <% end %>
+  <% end %>
+
+  <% dropdown.with_item do %>
+    <%= render(Flowbite::Dropdown::Item.new(href: "#")) { "Dashboard" } %>
+  <% end %>
+
+  <% dropdown.with_item do %>
+    <%= render(Flowbite::Dropdown::Item.new(href: "#")) { "Settings" } %>
+  <% end %>
+
+  <% dropdown.with_item do %>
+    <%= render(Flowbite::Dropdown::Item.new(href: "#")) { "Sign out" } %>
+  <% end %>
+<% end %>
