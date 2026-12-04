@@ -5,6 +5,7 @@ import { Controller } from '@hotwired/stimulus'
 // Shows, hides, or toggles the menu of a Flowbite::Dropdown rendered with
 // behavior: :stimulus, like the data-dropdown-toggle attribute of
 // flowbite.js. The button of the dropdown uses this to toggle the menu.
+// The menu is positioned next to the element that showed it.
 //
 // Use Flowbite::Dropdown.trigger_options to render the data attributes for
 // other elements:
@@ -18,10 +19,10 @@ export default class extends Controller {
   }
 
   show () {
-    this.flowbiteDropdownOutlets.forEach((dropdown) => dropdown.show())
+    this.flowbiteDropdownOutlets.forEach((dropdown) => dropdown.show(this.element))
   }
 
   toggle () {
-    this.flowbiteDropdownOutlets.forEach((dropdown) => dropdown.toggle())
+    this.flowbiteDropdownOutlets.forEach((dropdown) => dropdown.toggle(this.element))
   }
 }

@@ -12,7 +12,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Drawer component, with left, right, top, and bottom placements, optionally rendered shown using `open: true`. With `behavior: :stimulus` it is shown and hidden like flowbite.js does, using the `flowbite--drawer` and `flowbite--drawer-trigger` Stimulus controllers. `Flowbite::Drawer.trigger_options` renders the data attributes for elements showing, hiding, or toggling the drawer
 - Modal component, with sizes and a footer slot. With `behavior: :stimulus` it is shown and hidden like flowbite.js does, using the `flowbite--modal` and `flowbite--modal-trigger` Stimulus controllers. `Flowbite::Modal.trigger_options` renders the data attributes for elements showing, hiding, or toggling the modal
 - Dropdown component
-- `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The controllers require [stimulus-use](https://stimulus-use.dev)
+- `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The toast controller requires [stimulus-use](https://stimulus-use.dev) and the dropdown controller requires [Floating UI](https://floating-ui.com)
 
 ## [0.4.0]
 

@@ -21,7 +21,8 @@ module Flowbite
   #
   # The button toggles the menu, and elements outside the dropdown show, hide,
   # or toggle it using the data attributes from `Dropdown.trigger_options`. The
-  # menu is also hidden by clicking outside of it.
+  # menu is positioned next to the element showing it using Floating UI,
+  # which the controller requires, and is hidden by clicking outside of it.
   #
   # @example Usage <%= render(Flowbite::Dropdown.new(id: "user-menu", label:
   #   "Dropdown button")) do |dropdown| %> <% dropdown.with_item do %> <%=
@@ -57,10 +58,6 @@ module Flowbite
 
     # The behaviors supported by this component besides `:none`.
     BEHAVIORS = [:stimulus].freeze
-
-    # The classes positioning the menu below the button with
-    # `behavior: :stimulus`, like flowbite.js does using Popper.
-    STIMULUS_MENU_CLASSES = ["absolute", "top-full", "left-1/2", "-translate-x-1/2", "mt-2.5"].freeze
 
     # The identifier of the Stimulus controller used with
     # `behavior: :stimulus`.
@@ -122,7 +119,6 @@ module Flowbite
       result = {class: menu_classes, id: id}
       return result unless stimulus?
 
-      result[:class] += STIMULUS_MENU_CLASSES
       Flowbite::Behavior.merge_data_tokens(result, controller: STIMULUS_CONTROLLER)
     end
 

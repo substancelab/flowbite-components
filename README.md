@@ -229,13 +229,15 @@ opt-in, so you only install the ones you need.
    Run `bin/rails generate flowbite_components:behavior --help` to list the
    available components.
 
-2. Install [stimulus-use](https://stimulus-use.dev), which the controllers
-   depend on:
+2. Install the packages the controllers depend on, which the generator lists:
+
+   - [stimulus-use](https://stimulus-use.dev) for toasts
+   - [Floating UI](https://floating-ui.com) for dropdowns
 
    ```bash
-   bin/importmap pin stimulus-use
+   bin/importmap pin stimulus-use @floating-ui/dom
    # or
-   npm install stimulus-use
+   npm install stimulus-use @floating-ui/dom
    ```
 
 3. Render the component with `behavior: :stimulus`:
