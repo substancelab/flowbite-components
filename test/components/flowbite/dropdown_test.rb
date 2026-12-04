@@ -70,6 +70,18 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_selector("li a[href='/settings']", text: "Settings")
   end
 
+  def test_renders_collapsed_trigger_with_stimulus_behavior
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button"))
+
+    assert_selector("button#user-menu-button[aria-controls='user-menu'][aria-expanded='false']")
+  end
+
+  def test_renders_no_aria_expanded_without_behavior
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
+
+    assert_no_selector("[aria-expanded]")
+  end
+
   def test_renders_no_behavior_by_default
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
 
@@ -132,7 +144,7 @@ class Flowbite::DropdownTest < Minitest::Test
     options = dropdown.trigger_options(data: {controller: "analytics"})
 
     assert_equal "user-menu-button", options[:id]
-    assert_equal({controls: "user-menu"}, options[:aria])
+    assert_equal({controls: "user-menu", expanded: false}, options[:aria])
     assert_equal "analytics flowbite--dropdown-trigger", options[:data][:controller]
     assert_equal "click->flowbite--dropdown-trigger#toggle:prevent", options[:data][:action]
   end
@@ -172,7 +184,7 @@ class Flowbite::DropdownTest < Minitest::Test
   def test_trigger_options
     options = Flowbite::Dropdown.trigger_options("user-menu", action: :show)
 
-    assert_equal({controls: "user-menu"}, options[:aria])
+    assert_equal({controls: "user-menu", expanded: false}, options[:aria])
     assert_equal "click->flowbite--dropdown-trigger#show:prevent", options[:data][:action]
     assert_equal "#user-menu", options[:data][:"flowbite--dropdown-trigger-flowbite--dropdown-outlet"]
   end

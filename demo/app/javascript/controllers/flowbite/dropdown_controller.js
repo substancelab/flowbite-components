@@ -8,6 +8,9 @@ const TRIGGER_CONTROLLER = 'flowbite--dropdown-trigger'
 // Shows and hides the menu of a Flowbite::Dropdown rendered with
 // behavior: :stimulus, the same way flowbite.js does.
 //
+// Elements controlling the menu, ie those with an aria-controls attribute
+// pointing to it, get aria-expanded set to whether the menu is shown.
+//
 // While shown, the menu is positioned next to the trigger that showed it
 // using Floating UI, flipping and shifting it to stay on screen, and is
 // hidden again by clicking outside of it.
@@ -51,6 +54,7 @@ export default class extends Controller {
     this.element.classList.remove('block')
     this.element.setAttribute('aria-hidden', 'true')
     this.visible = false
+    this.updateTriggers()
 
     this.stopPositioning()
     document.body.removeEventListener('click', this.handleOutsideClick, true)
@@ -67,6 +71,7 @@ export default class extends Controller {
     this.element.classList.remove('hidden')
     this.element.removeAttribute('aria-hidden')
     this.visible = true
+    this.updateTriggers()
 
     this.startPositioning(reference instanceof window.Element ? reference : this.defaultReference())
     document.body.addEventListener('click', this.handleOutsideClick, true)
@@ -98,6 +103,14 @@ export default class extends Controller {
 
     const controller = this.application.getControllerForElementAndIdentifier(trigger, TRIGGER_CONTROLLER)
     return !!controller && controller.flowbiteDropdownOutlets.includes(this)
+  }
+
+  // Tells the elements controlling the menu whether it is shown
+  updateTriggers () {
+    if (!this.element.id) return
+
+    const triggers = document.querySelectorAll(`[aria-controls~="${window.CSS.escape(this.element.id)}"]`)
+    triggers.forEach((trigger) => trigger.setAttribute('aria-expanded', String(this.visible)))
   }
 
   startPositioning (reference) {
