@@ -3,19 +3,24 @@
 module Flowbite
   # Renders a dropdown menu triggered by a button.
   #
+  # The button is a {Flowbite::Button} showing the label. Use the `trigger`
+  # slot to render another element, like an avatar or an icon, instead.
+  #
   # By default the dropdown renders Flowbite's markup, with the menu hidden
-  # and a +data-dropdown-toggle+ attribute on the button, and leaves showing
+  # and a `data-dropdown-toggle` attribute on the button, and leaves showing
   # and hiding the menu up to you, ie by loading flowbite.js.
   #
-  # With +behavior: :stimulus+ the menu is shown and hidden like flowbite.js
-  # does, using the +flowbite--dropdown+ and +flowbite--dropdown-trigger+
+  # With `behavior: :stimulus` the menu is shown and hidden like flowbite.js
+  # does, using the `flowbite--dropdown` and `flowbite--dropdown-trigger`
   # Stimulus controllers, which you install using
   #
-  #   bin/rails generate flowbite_components:behavior dropdown
+  # ```sh
+  # bin/rails generate flowbite_components:behavior dropdown
+  # ```
   #
   # The button toggles the menu, and elements outside the dropdown show,
   # hide, or toggle it using the data attributes from
-  # Dropdown.trigger_options. The menu is also hidden by clicking outside of
+  # `Dropdown.trigger_options`. The menu is also hidden by clicking outside of
   # it.
   #
   # @example Usage
@@ -51,7 +56,7 @@ module Flowbite
   #   dropdown menu.
   # @viewcomponent_slot trigger The element showing and hiding the menu,
   #   rendered instead of the default button. Render it using
-  #   #trigger_options.
+  #   {#trigger_options}.
   #
   # @see https://flowbite.com/docs/components/dropdowns/
   # @lookbook_embed DropdownPreview
@@ -59,14 +64,15 @@ module Flowbite
     renders_many :items
     renders_one :trigger
 
-    # The behaviors supported by this component besides :none.
+    # The behaviors supported by this component besides `:none`.
     BEHAVIORS = [:stimulus].freeze
 
     # The classes positioning the menu below the button with
-    # behavior: :stimulus, like flowbite.js does using Popper.
+    # `behavior: :stimulus`, like flowbite.js does using Popper.
     STIMULUS_MENU_CLASSES = ["absolute", "top-full", "left-1/2", "-translate-x-1/2", "mt-2.5"].freeze
 
-    # The identifier of the Stimulus controller used with behavior: :stimulus.
+    # The identifier of the Stimulus controller used with
+    # `behavior: :stimulus`.
     STIMULUS_CONTROLLER = "flowbite--dropdown"
 
     class << self
@@ -75,18 +81,19 @@ module Flowbite
       end
 
       # Returns HTML options for an element that shows, hides, or toggles
-      # the menu of a dropdown rendered with behavior: :stimulus when clicked.
+      # the menu of a dropdown rendered with `behavior: :stimulus` when
+      # clicked.
       #
       # The button of the dropdown uses these to toggle the menu.
       #
       # @example
       #   <%= render(Flowbite::Button.new(**Flowbite::Dropdown.trigger_options("user-menu", action: :show))) { "Show menu" } %>
       #
-      # @param action [Symbol] What to do with the menu (:hide, :show,
-      #   :toggle).
+      # @param action [Symbol] What to do with the menu (`:hide`, `:show`,
+      #   `:toggle`).
       # @param id [String] The id of the dropdown.
       # @return [Hash] HTML options with the data attributes for the
-      #   +flowbite--dropdown-trigger+ Stimulus controller.
+      #   `flowbite--dropdown-trigger` Stimulus controller.
       def trigger_options(id, action: :toggle)
         Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
       end
@@ -95,17 +102,17 @@ module Flowbite
     attr_reader :behavior, :id, :label
 
     # @param behavior [Symbol, nil] The client-side behavior to render markup
-    #   for (:none, :stimulus). Use :stimulus to show and hide the menu using
-    #   the Stimulus controllers installed by
-    #   +bin/rails generate flowbite_components:behavior dropdown+. Defaults
-    #   to Flowbite::Components.default_behavior. See Flowbite::Behavior.
+    #   for (`:none`, `:stimulus`). Use `:stimulus` to show and hide the menu
+    #   using the Stimulus controllers installed by
+    #   `bin/rails generate flowbite_components:behavior dropdown`. Defaults
+    #   to `Flowbite::Components.default_behavior`. See {Flowbite::Behavior}.
     # @param button_options [Hash] Additional options passed to the default
-    #   trigger {Flowbite::Button}, such as +style+ or +size+.
+    #   trigger {Flowbite::Button}, such as `style` or `size`.
     # @param class [Array<String>] Additional CSS classes for the dropdown menu.
     # @param id [String] A unique id for the dropdown, used to associate the
     #   trigger button with the menu.
     # @param label [String] The text shown on the default trigger button.
-    #   Not needed when using the trigger slot.
+    #   Not needed when using the `trigger` slot.
     def initialize(id:, label: nil, behavior: nil, class: nil, **button_options)
       @behavior = Flowbite::Behavior.resolve(behavior, supported: BEHAVIORS)
       @id = id
@@ -132,7 +139,7 @@ module Flowbite
       behavior == :stimulus
     end
 
-    # Returns HTML options for the element in the trigger slot, making it
+    # Returns HTML options for the element in the `trigger` slot, making it
     # show and hide the menu using the behavior of the dropdown, and
     # labelling the menu.
     #
