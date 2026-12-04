@@ -35,13 +35,29 @@ module Flowbite
   #     <% end %>
   #   <% end %>
   #
+  # @example Using a custom trigger
+  #   <%= render(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown| %>
+  #     <% dropdown.with_trigger do %>
+  #       <%= tag.button(**dropdown.trigger_options(class: "rounded-full", type: "button")) do %>
+  #         <%= render(Flowbite::Avatar.new(src: "/avatar.jpg")) %>
+  #       <% end %>
+  #     <% end %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
+  #     <% end %>
+  #   <% end %>
+  #
   # @viewcomponent_slot [Flowbite::Dropdown::Item] items The items of the
   #   dropdown menu.
+  # @viewcomponent_slot trigger The element showing and hiding the menu,
+  #   rendered instead of the default button. Render it using
+  #   #trigger_options.
   #
   # @see https://flowbite.com/docs/components/dropdowns/
   # @lookbook_embed DropdownPreview
   class Dropdown < ViewComponent::Base
     renders_many :items
+    renders_one :trigger
 
     # The behaviors supported by this component besides :none.
     BEHAVIORS = [:stimulus].freeze
@@ -83,13 +99,14 @@ module Flowbite
     #   the Stimulus controllers installed by
     #   +bin/rails generate flowbite_components:behavior dropdown+. Defaults
     #   to Flowbite::Components.default_behavior. See Flowbite::Behavior.
-    # @param button_options [Hash] Additional options passed to the trigger
-    #   {Flowbite::Button}, such as +style+ or +size+.
+    # @param button_options [Hash] Additional options passed to the default
+    #   trigger {Flowbite::Button}, such as +style+ or +size+.
     # @param class [Array<String>] Additional CSS classes for the dropdown menu.
     # @param id [String] A unique id for the dropdown, used to associate the
     #   trigger button with the menu.
-    # @param label [String] The text shown on the trigger button.
-    def initialize(id:, label:, behavior: nil, class: nil, **button_options)
+    # @param label [String] The text shown on the default trigger button.
+    #   Not needed when using the trigger slot.
+    def initialize(id:, label: nil, behavior: nil, class: nil, **button_options)
       @behavior = Flowbite::Behavior.resolve(behavior, supported: BEHAVIORS)
       @id = id
       @label = label
@@ -97,14 +114,9 @@ module Flowbite
       @button_options = button_options
     end
 
-    # @return [Hash] The options for the trigger {Flowbite::Button}.
+    # @return [Hash] The options for the default trigger {Flowbite::Button}.
     def button_options
-      result = {id: button_id}.merge(@button_options)
-      return result.merge("data-dropdown-toggle": id) unless stimulus?
-
-      trigger = self.class.trigger_options(id)
-      result = result.deep_merge(aria: trigger[:aria])
-      Flowbite::Behavior.merge_data_tokens(result, **trigger[:data])
+      trigger_options(@button_options)
     end
 
     # @return [Hash] The HTML options for the menu element.
@@ -118,6 +130,25 @@ module Flowbite
 
     def stimulus?
       behavior == :stimulus
+    end
+
+    # Returns HTML options for the element in the trigger slot, making it
+    # show and hide the menu using the behavior of the dropdown, and
+    # labelling the menu.
+    #
+    # @example
+    #   <%= tag.button(**dropdown.trigger_options(class: "rounded-full", type: "button")) { "Open" } %>
+    #
+    # @param options [Hash] Additional HTML options for the element. Data
+    #   attributes are merged with those needed by the behavior.
+    # @return [Hash] The HTML options for the trigger element.
+    def trigger_options(options = {})
+      result = {id: button_id}.merge(options)
+      return result.merge("data-dropdown-toggle": id) unless stimulus?
+
+      trigger = self.class.trigger_options(id)
+      result = result.deep_merge(aria: trigger[:aria])
+      Flowbite::Behavior.merge_data_tokens(result, **trigger[:data])
     end
 
     private

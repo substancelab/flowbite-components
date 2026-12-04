@@ -1,10 +1,14 @@
 <div class="relative inline-block">
-  <%= render(Flowbite::Button.new(**button_options)) do %>
-    <span class="inline-flex items-center">
-      <%= label %>
+  <% if trigger? %>
+    <%= trigger %>
+  <% else %>
+    <%= render(Flowbite::Button.new(**button_options)) do %>
+      <span class="inline-flex items-center">
+        <%= label %>
 
-      <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
-    </span>
+        <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
+      </span>
+    <% end %>
   <% end %>
 
   <%= tag.div(**menu_options) do %>

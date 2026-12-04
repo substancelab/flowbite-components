@@ -35,6 +35,15 @@ class DropdownPreview < Lookbook::Preview
 
   # @!endgroup
 
+  # Use the trigger slot to show and hide the menu using another element than
+  # a button, like an avatar. Render the element using
+  # `dropdown.trigger_options`.
+  #
+  # @display classes min-h-[200px]
+  def custom_trigger
+    render_with_template(template: "dropdown_preview/custom_trigger")
+  end
+
   # @!group Button items
   #
   # Omit +href+ on an item to render it as a button instead of a link. This is
