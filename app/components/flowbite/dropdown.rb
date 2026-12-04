@@ -59,6 +59,15 @@ module Flowbite
     # The behaviors supported by this component besides `:none`.
     BEHAVIORS = [:stimulus].freeze
 
+    # The placements of the menu relative to the trigger. `start` and `end`
+    # align the menu with the start or end edge of the trigger.
+    PLACEMENTS = [
+      :bottom, :bottom_start, :bottom_end,
+      :top, :top_start, :top_end,
+      :left, :left_start, :left_end,
+      :right, :right_start, :right_end
+    ].freeze
+
     # The identifier of the Stimulus controller used with
     # `behavior: :stimulus`.
     STIMULUS_CONTROLLER = "flowbite--dropdown"
@@ -87,7 +96,7 @@ module Flowbite
       end
     end
 
-    attr_reader :behavior, :id, :label
+    attr_reader :behavior, :id, :label, :placement
 
     # @param behavior [Symbol, nil] The client-side behavior to render markup
     #   for (`:none`, `:stimulus`). Use `:stimulus` to show and hide the menu
@@ -101,10 +110,17 @@ module Flowbite
     #   trigger button with the menu.
     # @param label [String] The text shown on the default trigger button.
     #   Not needed when using the `trigger` slot.
-    def initialize(id:, label: nil, behavior: nil, class: nil, **button_options)
+    # @param placement [Symbol, nil] Where to show the menu relative to the
+    #   trigger, ie `:bottom_start` to align it with the start edge of the
+    #   trigger. See PLACEMENTS. Defaults to below the trigger, centered.
+    def initialize(id:, label: nil, behavior: nil, class: nil, placement: nil, **button_options)
       @behavior = Flowbite::Behavior.resolve(behavior, supported: BEHAVIORS)
       @id = id
       @label = label
+      @placement = placement&.to_sym
+      if @placement && !PLACEMENTS.include?(@placement)
+        raise ArgumentError, "Unsupported placement #{placement.inspect}, expected one of #{PLACEMENTS.inspect}"
+      end
       @class = Array.wrap(binding.local_variable_get(:class))
       @button_options = button_options
     end
@@ -119,7 +135,9 @@ module Flowbite
       result = {class: menu_classes, id: id}
       return result unless stimulus?
 
-      Flowbite::Behavior.merge_data_tokens(result, controller: STIMULUS_CONTROLLER)
+      result = Flowbite::Behavior.merge_data_tokens(result, controller: STIMULUS_CONTROLLER)
+      result[:data][:"#{STIMULUS_CONTROLLER}-placement-value"] = placement_value if placement
+      result
     end
 
     def stimulus?
@@ -138,7 +156,11 @@ module Flowbite
     # @return [Hash] The HTML options for the trigger element.
     def trigger_options(options = {})
       result = {id: button_id}.merge(options)
-      return result.merge("data-dropdown-toggle": id) unless stimulus?
+      unless stimulus?
+        result[:"data-dropdown-toggle"] = id
+        result[:"data-dropdown-placement"] = placement_value if placement
+        return result
+      end
 
       trigger = self.class.trigger_options(id)
       result = result.deep_merge(aria: trigger[:aria])
@@ -146,6 +168,12 @@ module Flowbite
     end
 
     private
+
+    # @return [String] The placement as named by Floating UI and Popper, ie
+    #   "bottom-start".
+    def placement_value
+      placement.to_s.tr("_", "-")
+    end
 
     def button_id
       "#{id}-button"

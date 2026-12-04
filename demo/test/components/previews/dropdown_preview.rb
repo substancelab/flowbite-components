@@ -46,6 +46,30 @@ class DropdownPreview < Lookbook::Preview
     render_with_template(template: "dropdown_preview/custom_trigger")
   end
 
+  # @!group Placement
+  #
+  # Use `placement` to show the menu somewhere else than centered below the
+  # trigger. `start` and `end` align the menu with the start or end edge of
+  # the trigger.
+  #
+  # @display classes flex items-start justify-center space-x-4 w-full min-h-[200px]
+
+  def bottom_start
+    render(Flowbite::Dropdown.new(behavior: :stimulus, id: "bottom-start-dropdown", label: "Bottom start", placement: :bottom_start)) do |dropdown|
+      dropdown.with_item { render_to_string(Flowbite::Dropdown::Item.new(href: "#").with_content("Dashboard")) }
+      dropdown.with_item { render_to_string(Flowbite::Dropdown::Item.new(href: "#").with_content("Settings")) }
+    end
+  end
+
+  def bottom_end
+    render(Flowbite::Dropdown.new(behavior: :stimulus, id: "bottom-end-dropdown", label: "Bottom end", placement: :bottom_end)) do |dropdown|
+      dropdown.with_item { render_to_string(Flowbite::Dropdown::Item.new(href: "#").with_content("Dashboard")) }
+      dropdown.with_item { render_to_string(Flowbite::Dropdown::Item.new(href: "#").with_content("Settings")) }
+    end
+  end
+
+  # @!endgroup
+
   # @!group Button items
   #
   # Omit `href` on an item to render it as a button instead of a link. This is
