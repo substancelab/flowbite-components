@@ -1,11 +1,4 @@
-<% if trigger? %>
-  <%= trigger %>
-<% else %>
-  <%= render(Flowbite::Button.new(**button_options)) do %>
-    <%= label %>
-    <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
-  <% end %>
-<% end %>
+<%= trigger %>
 
 <%= tag.div(**menu_options) do %>
   <ul

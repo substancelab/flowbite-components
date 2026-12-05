@@ -38,7 +38,7 @@ class DropdownPreview < Lookbook::Preview
   # @!endgroup
 
   # Use the trigger slot to customize the button, ie to add CSS classes.
-  # Render a {Flowbite::Button} using `dropdown.trigger_options`.
+  # Render a {Flowbite::Button} using `dropdown.default_trigger_options`.
   #
   # @display classes min-h-[200px]
   def custom_button

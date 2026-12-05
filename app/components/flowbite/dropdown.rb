@@ -44,7 +44,7 @@ module Flowbite
   # @example Customizing the button
   #   <%= render(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown| %>
   #     <% dropdown.with_trigger do %>
-  #       <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: Flowbite::Dropdown.button_classes + ["uppercase"], type: "button"))) do %>
+  #       <%= render(Flowbite::Button.new(**dropdown.default_trigger_options(class: "uppercase"))) do %>
   #         Dropdown button
   #         <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
   #       <% end %>
@@ -68,9 +68,10 @@ module Flowbite
   #
   # @viewcomponent_slot [Flowbite::Dropdown::Item] items The items of the
   #   dropdown menu.
-  # @viewcomponent_slot trigger The element showing and hiding the menu,
-  #   rendered instead of the default button. Render it using
-  #   {#trigger_options}.
+  # @viewcomponent_slot trigger The element showing and hiding the menu.
+  #   Defaults to a button showing the label. Render it using
+  #   {#trigger_options}, or {#default_trigger_options} for a customized
+  #   button.
   #
   # @see https://flowbite.com/docs/components/dropdowns/
   # @lookbook_embed DropdownPreview
@@ -95,13 +96,6 @@ module Flowbite
     STIMULUS_CONTROLLER = "flowbite--dropdown"
 
     class << self
-      # @return [Array<String>] The CSS classes the default trigger button
-      #   adds to those of {Flowbite::Button}, aligning the label and the
-      #   chevron.
-      def button_classes
-        ["inline-flex", "items-center", "justify-center"]
-      end
-
       def menu_classes
         ["z-10", "hidden", "bg-neutral-primary-medium", "border", "border-default-medium", "rounded-base", "shadow-lg", "w-44"]
       end
@@ -139,7 +133,8 @@ module Flowbite
     #   to `Flowbite::Components.default_behavior`. See {Flowbite::Behavior}.
     # @param button_options [Hash] Additional options passed to the default
     #   trigger {Flowbite::Button}, such as `style` or `size`. To add CSS
-    #   classes to it, render the button in the `trigger` slot.
+    #   classes to it, render the button in the `trigger` slot using
+    #   {#default_trigger_options}.
     # @param class [Array<String>] Additional CSS classes for the dropdown menu.
     # @param id [String] A unique id for the dropdown, used to associate the
     #   trigger button with the menu.
@@ -160,13 +155,21 @@ module Flowbite
       @button_options = button_options
     end
 
-    # @return [Hash] The options for the default trigger {Flowbite::Button}.
-    #   The button doesn't submit surrounding forms, unless given another
-    #   `type`.
-    def button_options
-      options = {type: "button"}.merge(@button_options.symbolize_keys)
-      options[:class] = self.class.button_classes + Array.wrap(options[:class])
-      trigger_options(options)
+    # Returns the options for the default trigger {Flowbite::Button}. Use
+    # these to render a customized button in the `trigger` slot.
+    #
+    # @example
+    #   <%= render(Flowbite::Button.new(**dropdown.default_trigger_options(class: "uppercase"))) { "Open" } %>
+    #
+    # @param options [Hash] Additional options for the button, overriding
+    #   those given when creating the dropdown. CSS classes are added to the
+    #   default ones.
+    # @return [Hash] The options for the button, which doesn't submit
+    #   surrounding forms, unless given another `type`.
+    def default_trigger_options(options = {})
+      result = {type: "button"}.merge(@button_options.symbolize_keys).merge(options.symbolize_keys)
+      result[:class] = default_trigger_classes + Array.wrap(result[:class])
+      trigger_options(result)
     end
 
     # @return [Hash] The HTML options for the menu element.
@@ -206,6 +209,22 @@ module Flowbite
       trigger = self.class.trigger_options(id)
       result = result.deep_merge(aria: trigger[:aria])
       Flowbite::Behavior.merge_data_tokens(result, **trigger[:data])
+    end
+
+    protected
+
+    # @return [Flowbite::Button] The trigger rendered when the `trigger` slot
+    #   isn't given: a button showing the label and a chevron.
+    def default_trigger
+      Flowbite::Button.new(**default_trigger_options).with_content(default_trigger_content)
+    end
+
+    def default_trigger_classes
+      ["inline-flex", "items-center", "justify-center"]
+    end
+
+    def default_trigger_content
+      safe_join([label, render(Flowbite::Dropdown::ChevronIcon.new)], " ")
     end
 
     private

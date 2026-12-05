@@ -81,14 +81,23 @@ class Flowbite::DropdownTest < Minitest::Test
   end
 
   def test_renders_button_with_additional_classes_in_trigger_slot
-    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu")) do |dropdown|
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", style: :secondary)) do |dropdown|
       dropdown.with_trigger do
-        vc_test_controller.view_context.render(Flowbite::Button.new(**dropdown.trigger_options(class: "uppercase", type: "button")).with_content("Open"))
+        vc_test_controller.view_context.render(Flowbite::Button.new(**dropdown.default_trigger_options(class: "uppercase")).with_content("Open"))
       end
     end
 
-    assert_selector("button#user-menu-button.uppercase.bg-brand[type='button'][aria-expanded='false'][data-controller='flowbite--dropdown-trigger']", text: "Open")
+    assert_selector("button#user-menu-button.inline-flex.uppercase.bg-neutral-secondary-medium[type='button'][aria-expanded='false'][data-controller='flowbite--dropdown-trigger']", text: "Open")
     assert_no_selector("div#user-menu.uppercase")
+  end
+
+  def test_default_trigger_options_override_button_options
+    dropdown = Flowbite::Dropdown.new(id: "user-menu", style: :secondary, type: "submit")
+    options = dropdown.default_trigger_options("type" => "reset", :style => :default)
+
+    assert_equal "reset", options[:type]
+    assert_equal :default, options[:style]
+    assert_equal "user-menu", options[:"data-dropdown-toggle"]
   end
 
   def test_renders_items
