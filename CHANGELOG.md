@@ -12,6 +12,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Drawer component, with left, right, top, and bottom placements, optionally rendered shown using `open: true`. With `behavior: :stimulus` it is shown and hidden like flowbite.js does, using the `flowbite--drawer` and `flowbite--drawer-trigger` Stimulus controllers. `Flowbite::Drawer.trigger_options` renders the data attributes for elements showing, hiding, or toggling the drawer
 - `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The controllers require [stimulus-use](https://stimulus-use.dev)
 
+### Fixed
+
+- `Flowbite::Button::Outline` no longer adds `me-2 mb-2` margins, matching Flowbite's current markup and the other button styles
+
 ## [0.4.0]
 
 ### Added
