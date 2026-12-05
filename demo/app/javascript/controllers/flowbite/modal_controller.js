@@ -55,7 +55,7 @@ export default class extends Controller {
     this.visible = false
 
     document.body.classList.remove('overflow-hidden')
-    if (this.closableValue) this.removeCloseListeners()
+    this.removeCloseListeners()
 
     this.dispatch('hide')
   }
