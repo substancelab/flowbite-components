@@ -84,6 +84,8 @@ export default class extends Controller {
   addCloseListeners () {
     if (this.backdropValue === 'dynamic') {
       this.element.addEventListener('click', this.handleOutsideClick, true)
+      // The backdrop is exposed below the modal, outside of this.element
+      this.backdropElement.addEventListener('click', this.handleOutsideClick)
     }
     document.body.addEventListener('keydown', this.handleKeydown, true)
   }
