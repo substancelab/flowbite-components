@@ -99,12 +99,14 @@ module Flowbite
       #   `:toggle`).
       # @param id [String] The id of the dropdown.
       # @return [Hash] HTML options with the data attributes for the
-      #   `flowbite--dropdown-trigger` Stimulus controller, and
-      #   `aria-expanded`, which the `flowbite--dropdown` controller updates
-      #   when showing and hiding the menu.
+      #   `flowbite--dropdown-trigger` Stimulus controller. Toggling triggers
+      #   also get `aria-expanded`, which the `flowbite--dropdown` controller
+      #   updates when showing and hiding the menu.
       def trigger_options(id, action: :toggle)
-        Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
-          .deep_merge(aria: {expanded: false})
+        options = Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
+        return options unless action == :toggle
+
+        options.deep_merge(aria: {expanded: false})
       end
     end
 

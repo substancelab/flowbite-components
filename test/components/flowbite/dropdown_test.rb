@@ -184,9 +184,22 @@ class Flowbite::DropdownTest < Minitest::Test
   def test_trigger_options
     options = Flowbite::Dropdown.trigger_options("user-menu", action: :show)
 
-    assert_equal({controls: "user-menu", expanded: false}, options[:aria])
+    assert_equal({controls: "user-menu"}, options[:aria])
     assert_equal "click->flowbite--dropdown-trigger#show:prevent", options[:data][:action]
     assert_equal "#user-menu", options[:data][:"flowbite--dropdown-trigger-flowbite--dropdown-outlet"]
+  end
+
+  def test_trigger_options_for_toggle
+    options = Flowbite::Dropdown.trigger_options("user-menu")
+
+    assert_equal({controls: "user-menu", expanded: false}, options[:aria])
+    assert_equal "click->flowbite--dropdown-trigger#toggle:prevent", options[:data][:action]
+  end
+
+  def test_trigger_options_for_hide
+    options = Flowbite::Dropdown.trigger_options("user-menu", action: :hide)
+
+    assert_equal({controls: "user-menu"}, options[:aria])
   end
 end
 

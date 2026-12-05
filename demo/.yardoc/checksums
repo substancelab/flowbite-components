@@ -14,7 +14,7 @@ app/components/flowbite/styles.rb 929c42e428ba5a8e16efacaae0f35380e2f5f95c
 app/components/flowbite/sidebar.rb 85033b602a098f3334b9b3e180239ef20a1b6f90
 app/components/flowbite/spinner.rb 5fa35e4203ce005cfcb56a269376f723a47dde43
 app/components/flowbite/behavior.rb 72282961b79c4b9c6fc63200cff5f7e06462b93e
-app/components/flowbite/dropdown.rb 5862d0fdab74317177a90326d69570c7f7a8578b
+app/components/flowbite/dropdown.rb 03bfcea6947a7bc2f6875b8494bc0b9491cc695f
 app/components/flowbite/progress.rb 51a2d8a0101e54cfa8abbdc5be7cef1fec329435
 app/components/flowbite/badge/dot.rb 0e899c005a5e95a6b15b5a60ce9c25706c8521a1
 app/components/flowbite/input/url.rb f1046824f9b06c8df8e0f567979321b82baac6fa
@@ -37,7 +37,7 @@ app/components/flowbite/rating/star.rb 2a2cdd8a490a42c956d3a5ebeed9a47ae84ae263
 app/components/flowbite/input/number.rb a33580788ad91308b85955fdb44d37883329dd4e
 app/components/flowbite/input/select.rb 9f1a6406efdda2e29d479117a35c2a924bd888c2
 app/components/flowbite/sidebar/item.rb 3685073dae64b356f8d5a71bdb80a9ffdd985e9c
-app/components/flowbite/dropdown/item.rb b8b48f5d5d89aff5f0fe193b96c3a155975ecc70
+app/components/flowbite/dropdown/item.rb 6fc4c8182f1005212040d4c4d396aa7ee47d650c
 app/components/flowbite/button/outline.rb e781fdf16f6378935670a7b0eab000855cbc7eef
 app/components/flowbite/input/checkbox.rb 500f109206a47997bf2bc0732399297a92005dc0
 app/components/flowbite/input/password.rb 39a4c2bb2684a0a310175307bd1bdfd9c99c6cd1
@@ -63,7 +63,7 @@ app/components/flowbite/input_field/password.rb 37e592f55f258cc4b81859d48763b9c0
 app/components/flowbite/input_field/textarea.rb 52626e199b25b723b4d5355028d6bc3d7a167cd1
 app/components/flowbite/pagination/next_link.rb d4fae18ffab85781ddb6510c54ffc153e246aa92
 app/components/flowbite/breadcrumb/item/first.rb 0d755f7f7fbf6980b4667b8b723d4dce94ca2224
-app/components/flowbite/dropdown/chevron_icon.rb 536e3604387b30a375571722fef3b03b1b13f5c5
+app/components/flowbite/dropdown/chevron_icon.rb 52776a0871cdd3aee5b3982564453890ba78d204
 app/components/flowbite/input_field/date_time.rb 0a17d49d70f3ba820fee0f8930115540f12d72e2
 app/components/flowbite/input/validation_error.rb b6221a7a542136dc05d0053bda61061c7d4829d8
 app/components/flowbite/avatar/placeholder_icon.rb d6fe49440004aee637120234c0165d189f4ab6b1
