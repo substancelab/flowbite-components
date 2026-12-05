@@ -1,0 +1,10 @@
+<%= render(Flowbite::Button.new(**Flowbite::Modal.trigger_options("example-modal", action: :show))) { "Show modal" } %>
+
+<%= render(Flowbite::Modal.new(behavior: :stimulus, id: "example-modal", open: true, title: "Terms of Service")) do |modal| %>
+  <% modal.with_footer do %>
+    <%= render(Flowbite::Button.new(data: {action: "flowbite--modal#hide"})) { "I accept" } %>
+    <%= render(Flowbite::Button.new(data: {action: "flowbite--modal#hide"}, style: :secondary)) { "Decline" } %>
+  <% end %>
+
+  <%= ModalPreview::BODY %>
+<% end %>
