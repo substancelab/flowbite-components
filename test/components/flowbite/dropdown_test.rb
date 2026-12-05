@@ -60,6 +60,17 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_selector("div#user-menu.custom-class")
   end
 
+  def test_renders_button_with_additional_classes_in_trigger_slot
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu")) do |dropdown|
+      dropdown.with_trigger do
+        vc_test_controller.view_context.render(Flowbite::Button.new(**dropdown.trigger_options(class: "uppercase", type: "button")).with_content("Open"))
+      end
+    end
+
+    assert_selector("button#user-menu-button.uppercase.bg-brand[type='button'][aria-expanded='false'][data-controller='flowbite--dropdown-trigger']", text: "Open")
+    assert_no_selector("div#user-menu.uppercase")
+  end
+
   def test_renders_items
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button")) do |dropdown|
       dropdown.with_item { "<li><a href='/dashboard'>Dashboard</a></li>".html_safe }

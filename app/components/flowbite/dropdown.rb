@@ -4,8 +4,8 @@ module Flowbite
   # Renders a dropdown menu triggered by a button.
   #
   # The trigger is a {Flowbite::Button} showing the label by default. Use the
-  # `trigger` slot to render another element, like an avatar or an icon,
-  # instead.
+  # `trigger` slot to customize the button, ie to add CSS classes, or to
+  # render another element, like an avatar or an icon, instead.
   #
   # By default the dropdown renders Flowbite's markup, with the menu hidden and
   # a `data-dropdown-toggle` attribute on the button, and leaves showing and
@@ -36,6 +36,19 @@ module Flowbite
   #
   # @example Using the bundled Stimulus controllers
   #   <%= render(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button")) do |dropdown| %>
+  #     <% dropdown.with_item do %>
+  #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
+  #     <% end %>
+  #   <% end %>
+  #
+  # @example Customizing the button
+  #   <%= render(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown| %>
+  #     <% dropdown.with_trigger do %>
+  #       <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: "uppercase", type: "button"))) do %>
+  #         Dropdown button
+  #         <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
+  #       <% end %>
+  #     <% end %>
   #     <% dropdown.with_item do %>
   #       <%= render(Flowbite::Dropdown::Item.new(href: "/dashboard")) { "Dashboard" } %>
   #     <% end %>
@@ -118,7 +131,8 @@ module Flowbite
     #   `bin/rails generate flowbite_components:behavior dropdown`. Defaults
     #   to `Flowbite::Components.default_behavior`. See {Flowbite::Behavior}.
     # @param button_options [Hash] Additional options passed to the default
-    #   trigger {Flowbite::Button}, such as `style` or `size`.
+    #   trigger {Flowbite::Button}, such as `style` or `size`. To add CSS
+    #   classes to it, render the button in the `trigger` slot.
     # @param class [Array<String>] Additional CSS classes for the dropdown menu.
     # @param id [String] A unique id for the dropdown, used to associate the
     #   trigger button with the menu.
