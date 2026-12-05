@@ -12,6 +12,7 @@ import { Controller } from '@hotwired/stimulus'
 //   data-flowbite--modal-backdrop-class="bg-gray-900/50 fixed inset-0 z-40"
 //
 // Show the modal from outside using the flowbite--modal-trigger controller.
+// A modal rendered with Flowbite::Modal.new(open: true) is shown on connect.
 //
 // Dispatches flowbite--modal:show and flowbite--modal:hide.
 export default class extends Controller {
@@ -29,6 +30,9 @@ export default class extends Controller {
     // backdrop
     this.hide = this.hide.bind(this)
     document.addEventListener('turbo:before-cache', this.hide)
+
+    // A modal rendered with open: true is already shown
+    if (this.element.classList.contains('flex')) this.show()
   }
 
   disconnect () {

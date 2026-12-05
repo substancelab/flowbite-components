@@ -88,15 +88,20 @@ module Flowbite
     #   - `options`: Additional HTML options to pass to the button element,
     #     e.g. `{data: {action: "modal#close"}}`
     # @param id [String] The id of the modal element, used to target it.
+    # @param open [Boolean] Whether to render the modal shown, the way
+    #   flowbite.js leaves it after showing it (default: false). With
+    #   behavior: :stimulus the controller adds the backdrop and can hide the
+    #   modal again.
     # @param options [Hash] Additional HTML options for the modal element.
     # @param size [Symbol] The maximum width of the modal (:sm, :default, :lg,
     #   :xl).
     # @param title [String] The title shown in the modal header.
-    def initialize(id:, title:, behavior: nil, class: nil, close_button: {}, size: :default, **options)
+    def initialize(id:, title:, behavior: nil, class: nil, close_button: {}, open: false, size: :default, **options)
       @behavior = Flowbite::Behavior.resolve(behavior, supported: BEHAVIORS)
       @class = Array.wrap(binding.local_variable_get(:class))
       @close_button = close_button
       @id = id
+      @open = open
       @options = options
       @size = size
       @title = title
@@ -122,14 +127,25 @@ module Flowbite
     # @return [Hash] The HTML options for the modal element.
     def modal_options
       result = {
-        aria: {hidden: true, labelledby: title_id},
+        aria: {labelledby: title_id},
         class: modal_classes,
         id: id,
         tabindex: -1
-      }.deep_merge(@options)
+      }
+      if open?
+        result[:aria][:modal] = true
+        result[:role] = "dialog"
+      else
+        result[:aria][:hidden] = true
+      end
+      result = result.deep_merge(@options)
       return result unless stimulus?
 
       Flowbite::Behavior.merge_data_tokens(result, controller: STIMULUS_CONTROLLER)
+    end
+
+    def open?
+      !!@open
     end
 
     def stimulus?
@@ -144,7 +160,7 @@ module Flowbite
     private
 
     def modal_classes
-      ["hidden", "overflow-y-auto", "overflow-x-hidden", "fixed", "top-0", "right-0", "left-0", "z-50", "justify-center", "items-center", "w-full", "md:inset-0", "h-[calc(100%-1rem)]", "max-h-full"] + @class
+      [(open? ? "flex" : "hidden"), "overflow-y-auto", "overflow-x-hidden", "fixed", "top-0", "right-0", "left-0", "z-50", "justify-center", "items-center", "w-full", "md:inset-0", "h-[calc(100%-1rem)]", "max-h-full"] + @class
     end
   end
 end

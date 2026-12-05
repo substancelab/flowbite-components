@@ -7,7 +7,8 @@ class ModalPreview < Lookbook::Preview
     "consumer privacy laws for its citizens, companies around the world are " \
     "updating their terms of service agreements to comply."
 
-  # Shows and hides the modal using `behavior: :stimulus`.
+  # Shows and hides the modal using `behavior: :stimulus`. The modal is
+  # rendered shown using `open: true`.
   #
   # @display classes w-full min-h-[480px]
   def example

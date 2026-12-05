@@ -71,6 +71,28 @@ class Flowbite::ModalTest < Minitest::Test
     end
   end
 
+  def test_renders_hidden_by_default
+    render_inline(Flowbite::Modal.new(id: "terms", title: "Terms")) { "Body" }
+
+    assert_selector("div#terms.hidden[aria-hidden='true']", visible: :all)
+    assert_no_selector("div#terms.flex", visible: :all)
+    assert_no_selector("div#terms[role]", visible: :all)
+  end
+
+  def test_renders_open
+    render_inline(Flowbite::Modal.new(id: "terms", open: true, title: "Terms")) { "Body" }
+
+    assert_selector("div#terms.flex[role='dialog'][aria-modal='true'][aria-labelledby='terms-label']")
+    assert_no_selector("div#terms.hidden")
+    assert_no_selector("div#terms[aria-hidden]")
+  end
+
+  def test_renders_open_with_stimulus_behavior
+    render_inline(Flowbite::Modal.new(behavior: :stimulus, id: "terms", open: true, title: "Terms")) { "Body" }
+
+    assert_selector("div#terms.flex[data-controller='flowbite--modal'][role='dialog']")
+  end
+
   def test_renders_with_additional_classes_and_options
     render_inline(Flowbite::Modal.new(class: ["custom-class"], data: {foo: "bar"}, id: "terms", title: "Terms")) { "Body" }
 
