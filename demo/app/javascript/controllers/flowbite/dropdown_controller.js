@@ -64,7 +64,7 @@ export default class extends Controller {
   }
 
   // Shows the menu next to reference, the element that triggered it. Defaults
-  // to the button of the dropdown.
+  // to the button of the dropdown, see defaultReference.
   show (reference) {
     if (this.visible) return
 
@@ -84,10 +84,12 @@ export default class extends Controller {
     this.visible ? this.hide() : this.show(reference)
   }
 
-  // The element labelling the menu, which is the button of the dropdown
+  // The element labelling the menu, which is the button of the dropdown.
+  // Falls back to the element wrapping the trigger and the menu, ie when a
+  // custom trigger doesn't label the menu.
   defaultReference () {
     const labelledBy = this.element.querySelector('[aria-labelledby]')?.getAttribute('aria-labelledby')
-    return labelledBy && document.getElementById(labelledBy)
+    return (labelledBy && document.getElementById(labelledBy)) || this.element.parentElement
   }
 
   handleOutsideClick (event) {
