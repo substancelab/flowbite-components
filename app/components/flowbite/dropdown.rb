@@ -143,7 +143,7 @@ module Flowbite
     #   The button doesn't submit surrounding forms, unless given another
     #   `type`.
     def button_options
-      trigger_options({type: "button"}.merge(@button_options))
+      trigger_options({type: "button"}.merge(@button_options.symbolize_keys))
     end
 
     # @return [Hash] The HTML options for the menu element.
@@ -168,11 +168,12 @@ module Flowbite
     #   <%= tag.button(**dropdown.trigger_options(class: "rounded-full", type: "button")) { "Open" } %>
     #
     # @param options [Hash] Additional HTML options for the element. Data
-    #   attributes are merged with those needed by the behavior. The id of
-    #   the element is always `<id>-button`, as the menu is labelled by it.
+    #   attributes are merged with those needed by the behavior, which also
+    #   sets the ARIA attributes it needs. The id of the element is always
+    #   `<id>-button`, as the menu is labelled by it.
     # @return [Hash] The HTML options for the trigger element.
     def trigger_options(options = {})
-      result = {id: button_id}.merge(options.except(:id, "id"))
+      result = {id: button_id}.merge(normalize_options(options).except(:id))
       unless stimulus?
         result[:"data-dropdown-toggle"] = id
         result[:"data-dropdown-placement"] = placement_value if placement
@@ -194,6 +195,18 @@ module Flowbite
 
     def button_id
       "#{id}-button"
+    end
+
+    # Symbolizes the keys of options and moves flat ARIA attributes, like
+    # "aria-expanded", into the aria hash, so the attributes set by the
+    # behavior replace them instead of being rendered twice.
+    def normalize_options(options)
+      options = options.to_h.deep_symbolize_keys
+      aria_keys = options.keys.select { |key| key.start_with?("aria-") }
+      return options if aria_keys.empty?
+
+      aria = aria_keys.to_h { |key| [key.to_s.delete_prefix("aria-").to_sym, options.delete(key)] }
+      options.merge(aria: aria.merge(options[:aria] || {}))
     end
 
     def menu_classes

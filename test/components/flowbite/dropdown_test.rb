@@ -149,6 +149,22 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_equal "click->flowbite--dropdown-trigger#toggle:prevent", options[:data][:action]
   end
 
+  def test_renders_button_with_type_given_as_string
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button", **{"type" => "submit"}))
+
+    assert_selector("button#user-menu-button[type='submit']")
+  end
+
+  def test_instance_trigger_options_with_string_keys
+    dropdown = Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu")
+    options = dropdown.trigger_options("aria-expanded" => true, "aria" => {"label" => "Menu"}, "type" => "button")
+
+    assert_equal({type: "button"}, options.slice(:type, "type"))
+    assert_equal({controls: "user-menu", expanded: false, label: "Menu"}, options[:aria])
+    assert_nil options["aria-expanded"]
+    assert_nil options[:"aria-expanded"]
+  end
+
   def test_renders_no_placement_by_default
     render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button"))
 
