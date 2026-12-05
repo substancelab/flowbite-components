@@ -11,6 +11,26 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_selector("div#user-menu")
   end
 
+  def test_renders_button_and_menu_without_wrapper
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
+
+    assert_equal ["button", "div"], Nokogiri::HTML5.fragment(rendered_content).element_children.map(&:name)
+  end
+
+  def test_renders_button_with_flowbite_markup
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
+
+    assert_selector("button#user-menu-button.inline-flex.items-center.justify-center.bg-brand", text: "Dropdown button")
+    assert_selector("button#user-menu-button > svg")
+    assert_no_selector("button span")
+  end
+
+  def test_renders_button_and_menu_without_wrapper_with_stimulus_behavior
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: "Dropdown button"))
+
+    assert_equal ["button", "div"], Nokogiri::HTML5.fragment(rendered_content).element_children.map(&:name)
+  end
+
   def test_renders_button_with_dropdown_toggle_attribute
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button"))
 

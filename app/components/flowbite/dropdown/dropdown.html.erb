@@ -1,24 +1,19 @@
-<div class="relative inline-block">
-  <% if trigger? %>
-    <%= trigger %>
-  <% else %>
-    <%= render(Flowbite::Button.new(**button_options)) do %>
-      <span class="inline-flex items-center">
-        <%= label %>
+<% if trigger? %>
+  <%= trigger %>
+<% else %>
+  <%= render(Flowbite::Button.new(**button_options)) do %>
+    <%= label %>
+    <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
+  <% end %>
+<% end %>
 
-        <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
-      </span>
+<%= tag.div(**menu_options) do %>
+  <ul
+    class="p-2 text-sm text-body font-medium"
+    aria-labelledby="<%= button_id %>"
+  >
+    <% items.each do |item| %>
+      <%= item %>
     <% end %>
-  <% end %>
-
-  <%= tag.div(**menu_options) do %>
-    <ul
-      class="p-2 text-sm text-body font-medium"
-      aria-labelledby="<%= button_id %>"
-    >
-      <% items.each do |item| %>
-        <%= item %>
-      <% end %>
-    </ul>
-  <% end %>
-</div>
+  </ul>
+<% end %>

@@ -1,10 +1,8 @@
 <%= render(Flowbite::Dropdown.new(behavior: :stimulus, id: "custom-button-dropdown")) do |dropdown| %>
   <% dropdown.with_trigger do %>
-    <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: "uppercase tracking-wider", type: "button"))) do %>
-      <span class="inline-flex items-center">
-        Custom button
-        <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
-      </span>
+    <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: Flowbite::Dropdown.button_classes + ["uppercase", "tracking-wider"], type: "button"))) do %>
+      Custom button
+      <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
     <% end %>
   <% end %>
 

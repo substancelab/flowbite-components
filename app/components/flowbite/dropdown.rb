@@ -44,7 +44,7 @@ module Flowbite
   # @example Customizing the button
   #   <%= render(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown| %>
   #     <% dropdown.with_trigger do %>
-  #       <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: "uppercase", type: "button"))) do %>
+  #       <%= render(Flowbite::Button.new(**dropdown.trigger_options(class: Flowbite::Dropdown.button_classes + ["uppercase"], type: "button"))) do %>
   #         Dropdown button
   #         <%= render(Flowbite::Dropdown::ChevronIcon.new) %>
   #       <% end %>
@@ -95,6 +95,13 @@ module Flowbite
     STIMULUS_CONTROLLER = "flowbite--dropdown"
 
     class << self
+      # @return [Array<String>] The CSS classes the default trigger button
+      #   adds to those of {Flowbite::Button}, aligning the label and the
+      #   chevron.
+      def button_classes
+        ["inline-flex", "items-center", "justify-center"]
+      end
+
       def menu_classes
         ["z-10", "hidden", "bg-neutral-primary-medium", "border", "border-default-medium", "rounded-base", "shadow-lg", "w-44"]
       end
@@ -157,7 +164,9 @@ module Flowbite
     #   The button doesn't submit surrounding forms, unless given another
     #   `type`.
     def button_options
-      trigger_options({type: "button"}.merge(@button_options.symbolize_keys))
+      options = {type: "button"}.merge(@button_options.symbolize_keys)
+      options[:class] = self.class.button_classes + Array.wrap(options[:class])
+      trigger_options(options)
     end
 
     # @return [Hash] The HTML options for the menu element.

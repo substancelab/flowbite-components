@@ -85,11 +85,11 @@ export default class extends Controller {
   }
 
   // The element labelling the menu, which is the button of the dropdown.
-  // Falls back to the element wrapping the trigger and the menu, ie when a
-  // custom trigger doesn't label the menu.
+  // Falls back to the element rendered before the menu, which is the trigger,
+  // ie when a custom trigger doesn't label the menu.
   defaultReference () {
     const labelledBy = this.element.querySelector('[aria-labelledby]')?.getAttribute('aria-labelledby')
-    return (labelledBy && document.getElementById(labelledBy)) || this.element.parentElement
+    return (labelledBy && document.getElementById(labelledBy)) || this.element.previousElementSibling
   }
 
   handleOutsideClick (event) {
