@@ -7,12 +7,19 @@ class ModalPreview < Lookbook::Preview
     "consumer privacy laws for its citizens, companies around the world are " \
     "updating their terms of service agreements to comply."
 
+  # Shows and hides the modal using `behavior: :stimulus`.
+  #
+  # @display classes w-full min-h-[480px]
+  def example
+    render_with_template(template: "modal_preview/example")
+  end
+
   # The block given to the modal is used as its body.
   #
   # Modals are rendered fixed and hidden. They are shown here in the page
   # flow by adding classes from `preview_classes`.
-  def example
-    render(Flowbite::Modal.new(class: preview_classes, id: "example-modal", title: "Terms of Service")) { BODY }
+  def body
+    render(Flowbite::Modal.new(class: preview_classes, id: "body-modal", title: "Terms of Service")) { BODY }
   end
 
   # Use the footer slot to add action buttons.
