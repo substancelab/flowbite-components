@@ -11,7 +11,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - `Flowbite::Toast` supports `behavior: :stimulus`, dismissing the toast like flowbite.js does, using the `flowbite--toast` Stimulus controller
 - Drawer component
 - Modal component
-- `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The controllers require [stimulus-use](https://stimulus-use.dev)
+- Dropdown component
+- `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The toast controller requires [stimulus-use](https://stimulus-use.dev) and the dropdown controller requires [Floating UI](https://floating-ui.com)
 
 ### Fixed
 

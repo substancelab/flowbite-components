@@ -6,6 +6,7 @@ class HomepageController < ApplicationController
     {class_name: "Flowbite::Breadcrumb", illustration: "breadcrumb", name: "Breadcrumb"},
     {class_name: "Flowbite::Button", illustration: "button", name: "Button"},
     {class_name: "Flowbite::Card", illustration: "card", name: "Card"},
+    {class_name: "Flowbite::Dropdown", illustration: "dropdown", name: "Dropdown"},
     {class_name: "Flowbite::Input", illustration: "input", name: "Input"},
     {class_name: "Flowbite::InputField", illustration: "input_field", name: "Input field"},
     {class_name: "Flowbite::Link", illustration: "link", name: "Link"},

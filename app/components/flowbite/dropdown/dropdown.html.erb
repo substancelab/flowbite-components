@@ -1,0 +1,12 @@
+<%= trigger %>
+
+<%= tag.div(**menu_options) do %>
+  <ul
+    class="p-2 text-sm text-body font-medium"
+    aria-labelledby="<%= button_id %>"
+  >
+    <% items.each do |item| %>
+      <%= item %>
+    <% end %>
+  </ul>
+<% end %>
