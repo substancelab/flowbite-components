@@ -100,6 +100,40 @@ class Flowbite::DropdownTest < Minitest::Test
     assert_equal "user-menu", options[:"data-dropdown-toggle"]
   end
 
+  def test_raises_without_label_for_default_trigger
+    error = assert_raises(ArgumentError) do
+      render_inline(Flowbite::Dropdown.new(id: "user-menu"))
+    end
+
+    assert_match "label", error.message
+  end
+
+  def test_raises_with_blank_label_for_default_trigger
+    assert_raises(ArgumentError) do
+      render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", label: " "))
+    end
+  end
+
+  def test_renders_default_trigger_with_aria_label_instead_of_label
+    render_inline(Flowbite::Dropdown.new(id: "user-menu", aria: {label: "Options"}))
+
+    assert_selector("button#user-menu-button[aria-label='Options']")
+  end
+
+  def test_renders_default_trigger_with_flat_aria_labelledby_instead_of_label
+    render_inline(Flowbite::Dropdown.new(behavior: :stimulus, id: "user-menu", **{"aria-labelledby" => "heading"}))
+
+    assert_selector("button#user-menu-button[aria-labelledby='heading'][aria-controls='user-menu']")
+  end
+
+  def test_renders_custom_trigger_without_label
+    render_inline(Flowbite::Dropdown.new(id: "user-menu")) do |dropdown|
+      dropdown.with_trigger { "<a href='#' id='custom'>Open</a>".html_safe }
+    end
+
+    assert_selector("a#custom")
+  end
+
   def test_renders_items
     render_inline(Flowbite::Dropdown.new(id: "user-menu", label: "Dropdown button")) do |dropdown|
       dropdown.with_item { "<li><a href='/dashboard'>Dashboard</a></li>".html_safe }

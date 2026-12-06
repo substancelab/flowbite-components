@@ -139,7 +139,8 @@ module Flowbite
     # @param id [String] A unique id for the dropdown, used to associate the
     #   trigger button with the menu.
     # @param label [String] The text shown on the default trigger button.
-    #   Not needed when using the `trigger` slot.
+    #   Required for the default button, unless it's given `aria-label` or
+    #   `aria-labelledby`. Not needed when using the `trigger` slot.
     # @param placement [Symbol, nil] Where to show the menu relative to the
     #   trigger, ie `:bottom_start` to align it with the start edge of the
     #   trigger. See PLACEMENTS. Defaults to below the trigger, centered.
@@ -215,8 +216,15 @@ module Flowbite
 
     # @return [Flowbite::Button] The trigger rendered when the `trigger` slot
     #   isn't given: a button showing the label and a chevron.
+    # @raise [ArgumentError] If the button would have no accessible name, as
+    #   neither a label nor `aria-label` or `aria-labelledby` is given.
     def default_trigger
-      Flowbite::Button.new(**default_trigger_options).with_content(default_trigger_content)
+      options = default_trigger_options
+      unless label.present? || options.fetch(:aria, {}).values_at(:label, :labelledby).any?(&:present?)
+        raise ArgumentError, "#{self.class.name} needs a label for its default trigger button. Pass label:, aria: {label: ...}, or use the trigger slot."
+      end
+
+      Flowbite::Button.new(**options).with_content(default_trigger_content)
     end
 
     def default_trigger_classes
