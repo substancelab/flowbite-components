@@ -9,15 +9,15 @@ module Flowbite
   # and hiding it up to you, ie by passing data attributes to the modal and
   # its close button.
   #
-  # With +behavior: :stimulus+ the modal is shown and hidden like flowbite.js
-  # does, using the +flowbite--modal+ and +flowbite--modal-trigger+ Stimulus
+  # With `behavior: :stimulus` the modal is shown and hidden like flowbite.js
+  # does, using the `flowbite--modal` and `flowbite--modal-trigger` Stimulus
   # controllers, which you install using
   #
   #   bin/rails generate flowbite_components:behavior modal
   #
   # Elements outside the modal show, hide, or toggle it using the data
   # attributes from Modal.trigger_options. Elements inside the modal hide it
-  # using +data: {action: "flowbite--modal#hide"}+. The modal is also hidden
+  # using `data: {action: "flowbite--modal#hide"}`. The modal is also hidden
   # by pressing Escape or clicking outside of it.
   #
   # @example Usage
@@ -68,7 +68,7 @@ module Flowbite
       #   :toggle).
       # @param id [String] The id of the modal.
       # @return [Hash] HTML options with the data attributes for the
-      #   +flowbite--modal-trigger+ Stimulus controller.
+      #   `flowbite--modal-trigger` Stimulus controller.
       def trigger_options(id, action: :toggle)
         Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
       end
@@ -79,7 +79,7 @@ module Flowbite
     # @param behavior [Symbol, nil] The client-side behavior to render markup
     #   for (:none, :stimulus). Use :stimulus to show and hide the modal using
     #   the Stimulus controllers installed by
-    #   +bin/rails generate flowbite_components:behavior modal+. Defaults to
+    #   `bin/rails generate flowbite_components:behavior modal`. Defaults to
     #   Flowbite::Components.default_behavior. See Flowbite::Behavior.
     # @param class [String, Array<String>] Additional CSS classes for the
     #   modal element.
