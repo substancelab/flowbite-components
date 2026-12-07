@@ -9,15 +9,15 @@ module Flowbite
   # and leaves showing and hiding it up to you, ie by passing data attributes
   # to the drawer and its close button.
   #
-  # With +behavior: :stimulus+ the drawer is shown and hidden like flowbite.js
-  # does, using the +flowbite--drawer+ and +flowbite--drawer-trigger+
+  # With `behavior: :stimulus` the drawer is shown and hidden like flowbite.js
+  # does, using the `flowbite--drawer` and `flowbite--drawer-trigger`
   # Stimulus controllers, which you install using
   #
   #   bin/rails generate flowbite_components:behavior drawer
   #
   # Elements outside the drawer show, hide, or toggle it using the data
   # attributes from Drawer.trigger_options. Elements inside the drawer hide
-  # it using +data: {action: "flowbite--drawer#hide"}+. The drawer is also
+  # it using `data: {action: "flowbite--drawer#hide"}`. The drawer is also
   # hidden by pressing Escape or clicking the backdrop. While hidden, the
   # drawer is inert, so its contents can't be focused off screen.
   #
@@ -72,7 +72,7 @@ module Flowbite
       #   :toggle).
       # @param id [String] The id of the drawer.
       # @return [Hash] HTML options with the data attributes for the
-      #   +flowbite--drawer-trigger+ Stimulus controller.
+      #   `flowbite--drawer-trigger` Stimulus controller.
       def trigger_options(id, action: :toggle)
         Flowbite::Behavior.trigger_options(action: action, controller: STIMULUS_CONTROLLER, id: id)
       end
@@ -83,7 +83,7 @@ module Flowbite
     # @param behavior [Symbol, nil] The client-side behavior to render markup
     #   for (:none, :stimulus). Use :stimulus to show and hide the drawer
     #   using the Stimulus controllers installed by
-    #   +bin/rails generate flowbite_components:behavior drawer+. Defaults to
+    #   `bin/rails generate flowbite_components:behavior drawer`. Defaults to
     #   Flowbite::Components.default_behavior. See Flowbite::Behavior.
     # @param class [String, Array<String>] Additional CSS classes for the
     #   drawer element.

@@ -3,12 +3,12 @@ app/components/flowbite/link.rb 1516522405f7cf2021913a4ebbb792f4ae386c16
 app/components/flowbite/alert.rb 413d9c650a2f641de7d00a3e63144ee7e261c7df
 app/components/flowbite/badge.rb ec345c36f41b9dbcd6a61d76256e661fc3888cb2
 app/components/flowbite/input.rb 4c8f6a1ccade70973b5e9d4e845d69591dca55b6
-app/components/flowbite/modal.rb 33ce2df93dda9272a3db0534a992502310adc4a7
+app/components/flowbite/modal.rb abbbd4ed4d8e8222e7b5ff16338a1d048c42a6cd
 app/components/flowbite/style.rb ef063360cc99cd7a6b8e67a7693326bb5dfb0e42
 app/components/flowbite/toast.rb 38332bb06abc24844565d4b1691b1896ef352b37
 app/components/flowbite/avatar.rb 9faa3b6d5d75e171a0f9d928b46f32cebf7d1b16
 app/components/flowbite/button.rb 71e5b444a2a1842b3d7548f09cdb21c3bbba3a16
-app/components/flowbite/drawer.rb b5055b2f64947a7c6788abc3b407f1a2e5c2f229
+app/components/flowbite/drawer.rb 13a3ab51e07e3ab507c8c97845856126ee31f7eb
 app/components/flowbite/rating.rb 31e6a033a426d86a5e8a9b5d4c978675be832ab1
 app/components/flowbite/styles.rb 929c42e428ba5a8e16efacaae0f35380e2f5f95c
 app/components/flowbite/sidebar.rb 85033b602a098f3334b9b3e180239ef20a1b6f90
