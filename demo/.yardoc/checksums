@@ -27,7 +27,7 @@ app/components/flowbite/input/date.rb 3b47f26b5622267e772c0d42d37655336ddf0169
 app/components/flowbite/input/file.rb 538334cde553b4c74456716e35353c6c26467646
 app/components/flowbite/input/hint.rb 4a01c2838005d1b3f4ad165734199b7be3d9ae8f
 app/components/flowbite/pagination.rb f79086fdf7b7afcb78bf66447655d5ed90576899
-app/components/flowbite/toast/icon.rb 87333f4c5fb5fb0ab9797cbf54ab27f29c464f18
+app/components/flowbite/toast/icon.rb 25a3b5c88eccc8d319e11012347bfe80bd539314
 app/components/flowbite/button/pill.rb 5200da68b3fdd353db3780550b932f4037a7c999
 app/components/flowbite/input/email.rb c89f74f38cdefce5c05bac458b39d56a9ba4aa35
 app/components/flowbite/input/label.rb b22073204bd29b5d1087f4141af9a494984e9fbc
