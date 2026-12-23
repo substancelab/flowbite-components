@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 - Opt-in client-side behavior for components using the `behavior:` argument. Components render Flowbite's own markup by default (`:none`). Set `Flowbite::Components.default_behavior` to change the default for all components
 - `Flowbite::Toast` supports `behavior: :stimulus`, dismissing the toast like flowbite.js does, using the `flowbite--toast` Stimulus controller
+- Support for Flowbite 5
 - Drawer component
 - Modal component
 - Dropdown component

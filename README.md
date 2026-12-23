@@ -43,7 +43,7 @@ gem "tailwindcss-rails", ">= 4.3.0"
 
 ### Flowbite Setup
 
-Install Flowbite as an npm dependency:
+Install Flowbite (version 4 or 5) as an npm dependency:
 
 ```bash
 yarn add flowbite
