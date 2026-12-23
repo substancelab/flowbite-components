@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "author": "",
   "dependencies": {
-    "flowbite": "^4.0.1"
+    "flowbite": "^5.0.0"
   },
   "devDependencies": {
     "flowbite-typography": "^1.0.5"
