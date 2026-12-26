@@ -18,6 +18,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - `Flowbite::Button::Outline` no longer adds `me-2 mb-2` margins, matching Flowbite's current markup and the other button styles
+- `Flowbite::Toast::Icon` now uses Flowbite 4+ styling, ie semantic color tokens (`text-fg-success bg-success-soft`) and updated icons.
 
 ## [0.4.0]
 

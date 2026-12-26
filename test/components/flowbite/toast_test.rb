@@ -126,25 +126,25 @@ class Flowbite::ToastTest < Minitest::Test
   def test_renders_default_style_icon
     render_inline(Flowbite::Toast.new(message: "Test", style: :default))
 
-    assert_selector("div.text-blue-500.bg-blue-100")
+    assert_selector("div.text-fg-brand.bg-brand-softer")
   end
 
   def test_renders_success_style_icon
     render_inline(Flowbite::Toast.new(message: "Test", style: :success))
 
-    assert_selector("div.text-green-500.bg-green-100")
+    assert_selector("div.text-fg-success.bg-success-soft")
   end
 
   def test_renders_danger_style_icon
     render_inline(Flowbite::Toast.new(message: "Test", style: :danger))
 
-    assert_selector("div.text-red-500.bg-red-100")
+    assert_selector("div.text-fg-danger.bg-danger-soft")
   end
 
   def test_renders_warning_style_icon
     render_inline(Flowbite::Toast.new(message: "Test", style: :warning))
 
-    assert_selector("div.text-orange-500.bg-orange-100")
+    assert_selector("div.text-fg-warning.bg-warning-soft")
   end
 end
 
@@ -191,37 +191,38 @@ class Flowbite::Toast::IconTest < Minitest::Test
   def test_renders_default_style
     render_inline(Flowbite::Toast::Icon.new(style: :default))
 
-    assert_selector("div.text-blue-500.bg-blue-100")
+    assert_selector("div.text-fg-brand.bg-brand-softer")
   end
 
   def test_renders_success_style
     render_inline(Flowbite::Toast::Icon.new(style: :success))
 
-    assert_selector("div.text-green-500.bg-green-100")
+    assert_selector("div.text-fg-success.bg-success-soft")
   end
 
   def test_renders_danger_style
     render_inline(Flowbite::Toast::Icon.new(style: :danger))
 
-    assert_selector("div.text-red-500.bg-red-100")
+    assert_selector("div.text-fg-danger.bg-danger-soft")
   end
 
   def test_renders_warning_style
     render_inline(Flowbite::Toast::Icon.new(style: :warning))
 
-    assert_selector("div.text-orange-500.bg-orange-100")
+    assert_selector("div.text-fg-warning.bg-warning-soft")
   end
 
   def test_renders_svg_with_proper_attributes
     render_inline(Flowbite::Toast::Icon.new)
 
     assert_selector("svg[aria-hidden='true']")
-    assert_selector("svg[fill='currentColor']")
+    assert_selector("svg.w-5.h-5[fill='none']")
+    assert_selector("path[stroke='currentColor'][stroke-width='2']")
   end
 
   def test_renders_icon_with_proper_classes
     render_inline(Flowbite::Toast::Icon.new)
 
-    assert_selector("div.inline-flex.items-center.justify-center.shrink-0.w-8.h-8")
+    assert_selector("div.inline-flex.items-center.justify-center.shrink-0.w-7.h-7.rounded")
   end
 end
