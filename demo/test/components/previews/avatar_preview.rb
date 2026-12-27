@@ -72,6 +72,27 @@ class AvatarPreview < Lookbook::Preview
 
   # @!endgroup
 
+  # @!group Styles
+  #
+  # Use the `style` argument to change the colors of the initials and
+  # placeholder icon.
+  #
+  # @display classes flex flex-wrap items-center gap-4
+
+  def style_default
+    render(Flowbite::Avatar.new(initials: "JL"))
+  end
+
+  def style_brand
+    render(Flowbite::Avatar.new(initials: "JL", style: :brand))
+  end
+
+  def style_brand_placeholder_icon
+    render(Flowbite::Avatar.new(style: :brand))
+  end
+
+  # @!endgroup
+
   # @!group Dot indicator
   #
   # Show a colored dot to indicate the status of the user using the
