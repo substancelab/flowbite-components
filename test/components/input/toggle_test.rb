@@ -75,6 +75,12 @@ class Flowbite::Input::ToggleTest < Minitest::Test
     refute_selector("input.custom-class")
   end
 
+  def test_keeps_required_checkbox_classes_when_options_has_class
+    render_inline(Flowbite::Input::Toggle.new(form: @form, attribute: :subscribed, options: {class: "custom-class"}))
+
+    assert_selector("input[type='checkbox'].sr-only.peer.custom-class")
+  end
+
   def test_adds_options_to_the_checkbox
     render_inline(Flowbite::Input::Toggle.new(form: @form, attribute: :subscribed, options: {"data-controller": "toggle"}))
 

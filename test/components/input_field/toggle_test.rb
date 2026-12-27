@@ -59,6 +59,12 @@ class Flowbite::InputField::ToggleTest < Minitest::Test
     assert_selector("label.inline-flex.mb-5")
   end
 
+  def test_keeps_required_checkbox_classes_when_input_options_has_class
+    render_inline(Flowbite::InputField::Toggle.new(form: @form, attribute: :subscribed, input: {options: {class: "custom-class"}}))
+
+    assert_selector("input[type='checkbox'].sr-only.peer.custom-class")
+  end
+
   def test_renders_checked_when_true
     render_inline(Flowbite::InputField::Toggle.new(form: @form, attribute: :subscribed))
 

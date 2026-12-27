@@ -55,12 +55,17 @@ module Flowbite
         safe_join([super, tag.div(class: classes)])
       end
 
-      # Returns the options argument for the checkbox element
+      # Returns the options argument for the checkbox element.
+      #
+      # Unlike other inputs, a class given in `options` is added to the
+      # checkbox's classes rather than replacing them, since the toggle doesn't
+      # work without them.
       def input_options
         {
-          class: INPUT_CLASSES,
           disabled: disabled?
-        }.merge(options)
+        }.merge(options).merge(
+          class: INPUT_CLASSES + Array.wrap(options[:class])
+        )
       end
     end
   end
