@@ -6,7 +6,7 @@ app/components/flowbite/input.rb 4c8f6a1ccade70973b5e9d4e845d69591dca55b6
 app/components/flowbite/modal.rb abbbd4ed4d8e8222e7b5ff16338a1d048c42a6cd
 app/components/flowbite/style.rb ef063360cc99cd7a6b8e67a7693326bb5dfb0e42
 app/components/flowbite/toast.rb 38332bb06abc24844565d4b1691b1896ef352b37
-app/components/flowbite/avatar.rb 9faa3b6d5d75e171a0f9d928b46f32cebf7d1b16
+app/components/flowbite/avatar.rb 7dd11cbd96cdeadfedf04adf3e9d32145f138732
 app/components/flowbite/button.rb 71e5b444a2a1842b3d7548f09cdb21c3bbba3a16
 app/components/flowbite/drawer.rb 13a3ab51e07e3ab507c8c97845856126ee31f7eb
 app/components/flowbite/rating.rb 31e6a033a426d86a5e8a9b5d4c978675be832ab1
@@ -66,7 +66,7 @@ app/components/flowbite/breadcrumb/item/first.rb 0d755f7f7fbf6980b4667b8b723d4dc
 app/components/flowbite/dropdown/chevron_icon.rb 52776a0871cdd3aee5b3982564453890ba78d204
 app/components/flowbite/input_field/date_time.rb 0a17d49d70f3ba820fee0f8930115540f12d72e2
 app/components/flowbite/input/validation_error.rb b6221a7a542136dc05d0053bda61061c7d4829d8
-app/components/flowbite/avatar/placeholder_icon.rb d6fe49440004aee637120234c0165d189f4ab6b1
+app/components/flowbite/avatar/placeholder_icon.rb 7a675267c5335e3a561e0038615475e9c439353f
 app/components/flowbite/breadcrumb/item/current.rb 73551aac4b45f3045e14ccdc74187e419d099176
 app/components/flowbite/input_field/radio_button.rb adc482ad312c4c16b206bb10e566e96d709a7a2f
 app/components/flowbite/pagination/previous_link.rb a9fa577ee1b298f1aabbd05e0cbe8bbeb9c1380d
