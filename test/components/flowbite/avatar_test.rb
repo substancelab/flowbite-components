@@ -145,6 +145,53 @@ class Flowbite::AvatarTest < Minitest::Test
     assert_no_selector("img.ring-2")
   end
 
+  # Styles
+
+  def test_renders_brand_initials
+    render_inline(Flowbite::Avatar.new(initials: "JL", style: :brand))
+
+    assert_selector("div.bg-brand span.font-medium.text-white", text: "JL")
+    assert_no_selector(".bg-neutral-tertiary")
+    assert_no_selector(".text-body")
+  end
+
+  def test_renders_brand_placeholder_icon
+    render_inline(Flowbite::Avatar.new(style: :brand))
+
+    assert_selector("div.bg-brand svg.text-white")
+    assert_no_selector(".bg-neutral-secondary-medium")
+    assert_no_selector(".text-body-subtle")
+  end
+
+  def test_raises_on_unknown_style
+    assert_raises(Flowbite::Styles::StyleNotFoundError) do
+      render_inline(Flowbite::Avatar.new(initials: "JL", style: :rainbow))
+    end
+  end
+
+  def test_uses_styles_from_subclass
+    subclass = Class.new(Flowbite::Avatar) do
+      def self.name
+        "CustomAvatar"
+      end
+
+      def self.styles
+        Flowbite::Styles.from_hash(
+          purple: {
+            initials: ["bg-purple-600"],
+            initials_text: ["text-white"],
+            placeholder: ["bg-purple-600"],
+            placeholder_icon: ["text-white"]
+          }
+        )
+      end
+    end
+
+    render_inline(subclass.new(initials: "JL", style: :purple))
+
+    assert_selector("div.bg-purple-600 span.text-white", text: "JL")
+  end
+
   # Dot
 
   def test_does_not_render_dot_by_default
@@ -281,7 +328,13 @@ class Flowbite::Avatar::PlaceholderIconTest < Minitest::Test
   def test_renders_default_icon
     render_inline(Flowbite::Avatar::PlaceholderIcon.new)
 
-    assert_selector("svg.absolute.w-12.h-12.text-body-subtle.-left-1[aria-hidden='true'][fill='currentColor'] path[fill-rule='evenodd']")
+    assert_selector("svg.absolute.w-12.h-12.-left-1[aria-hidden='true'][fill='currentColor'] path[fill-rule='evenodd']")
+  end
+
+  def test_adds_classes
+    render_inline(Flowbite::Avatar::PlaceholderIcon.new(class: "text-white"))
+
+    assert_selector("svg.absolute.w-12.h-12.text-white")
   end
 
   def test_renders_sm_icon

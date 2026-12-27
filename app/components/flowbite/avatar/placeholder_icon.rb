@@ -21,7 +21,7 @@ module Flowbite
 
       class << self
         def classes(size: :default)
-          ["absolute"] + sizes.fetch(size) + ["text-body-subtle"]
+          ["absolute"] + sizes.fetch(size)
         end
 
         def sizes
@@ -31,13 +31,16 @@ module Flowbite
 
       attr_reader :size
 
+      # @param class [String, Array<String>] Additional CSS classes, ie to
+      #   set the color of the icon.
       # @param size [Symbol] The size of the avatar the icon is placed in.
-      def initialize(size: :default)
+      def initialize(class: nil, size: :default)
+        @class = Array.wrap(binding.local_variable_get(:class))
         @size = size
       end
 
       def classes
-        self.class.classes(size: size)
+        self.class.classes(size: size) + @class
       end
     end
   end
