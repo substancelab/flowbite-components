@@ -15,5 +15,19 @@ bundle exec rails db:migrate
 # Pick up the flowbite-components engine
 bundle exec rails tailwindcss:engines
 
+# Use the first free port from 3000 and up, unless PORT is given
+if [ -z "$PORT" ]; then
+  PORT="$(ruby -rsocket -e '
+    port = 3000
+    port += 1 until begin
+      TCPServer.new("127.0.0.1", port).close
+      true
+    rescue Errno::EADDRINUSE, Errno::EACCES
+      false
+    end
+    puts port
+  ')"
+fi
+
 # Launch the server and related processes
-bundle exec rails server
+bundle exec rails server --port "$PORT"
