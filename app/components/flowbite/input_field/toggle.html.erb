@@ -1,0 +1,15 @@
+<% body = capture do %>
+  <%= input %>
+  <% if hint? || errors.any? %>
+    <div class="ms-3 select-none">
+      <p class="<%= (label_text_classes + ["mb-1"]).join(" ") %>"><%= label %></p>
+      <%= hint %>
+      <% errors.each do |error| %>
+        <%= render(Flowbite::Input::ValidationError.new) { error.upcase_first } %>
+      <% end %>
+    </div>
+  <% else %>
+    <span class="<%= (label_text_classes + ["ms-3"]).join(" ") %>"><%= label %></span>
+  <% end %>
+<% end %>
+<%= tag.label(body, **container_options) %>

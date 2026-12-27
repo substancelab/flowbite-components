@@ -14,6 +14,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - Modal component
 - Dropdown component
 - `Flowbite::Avatar` now accepts a `style:` argument (`:default`, `:brand`) that colors the initials and placeholder icon.
+- Toggle switch component, `Flowbite::InputField::Toggle` and `Flowbite::Input::Toggle`
 - `bin/rails generate flowbite_components:behavior toast drawer` copies the Stimulus controllers for the given components into your application. The toast controller requires [stimulus-use](https://stimulus-use.dev) and the dropdown controller requires [Floating UI](https://floating-ui.com)
 
 ### Fixed

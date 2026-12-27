@@ -275,6 +275,7 @@ controllers.
 - **Select**: `Flowbite::InputField::Select`
 - **Text**: `Flowbite::InputField::Text`
 - **Textarea**: `Flowbite::InputField::Textarea`
+- **Toggle**: `Flowbite::InputField::Toggle`
 - **URL**: `Flowbite::InputField::Url`
 
 #### Basic Input Components (Input elements without labels or wrappers)
@@ -288,6 +289,7 @@ controllers.
 - **Radio Button**: `Flowbite::Input::RadioButton`
 - **Select**: `Flowbite::Input::Select`
 - **Textarea**: `Flowbite::Input::Textarea`
+- **Toggle**: `Flowbite::Input::Toggle`
 - **URL**: `Flowbite::Input::Url`
 
 #### Form Utilities
