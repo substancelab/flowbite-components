@@ -15,6 +15,7 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
 
     page_url = "#{docs_component_url("Flowbite::Button")}?v=#{Flowbite::Components::VERSION}"
     image_url = "https://ogkit.dev/img/test-api-key.jpeg?url=#{ERB::Util.url_encode(page_url)}"
+
     assert_select "meta[property='og:image'][content=?]", image_url
     assert_select "meta[name='twitter:image'][content=?]", image_url
     assert_select "meta[property='og:image:height'][content='630']"
@@ -41,6 +42,7 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
     get docs_component_path("Flowbite::Button")
 
     template = Nokogiri::HTML(response.body).at_css("template[data-og-template]")
+
     assert_includes template.inner_html, "<button"
   end
 
@@ -48,6 +50,7 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
     get docs_component_path("Flowbite::Button")
 
     template = Nokogiri::HTML(response.body).at_css("template[data-og-template]")
+
     assert template.at_css("svg[data-og-logo]")
   end
 

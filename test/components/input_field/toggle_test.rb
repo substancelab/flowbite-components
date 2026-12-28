@@ -75,7 +75,7 @@ class Flowbite::InputField::ToggleTest < Minitest::Test
     render_inline(Flowbite::InputField::Toggle.new(form: @form, attribute: :subscribed, input: {value: "yes", unchecked_value: "no"}))
 
     assert_selector("input[type='checkbox'][value='yes']")
-    assert_selector("input[type='hidden'][value='no']", visible: false)
+    assert_selector("input[type='hidden'][value='no']", visible: :all)
   end
 
   def test_renders_disabled

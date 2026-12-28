@@ -39,7 +39,7 @@ class Flowbite::Input::ToggleTest < Minitest::Test
   def test_renders_a_hidden_input_for_the_unchecked_case
     render_inline(Flowbite::Input::Toggle.new(form: @form, attribute: :subscribed, unchecked_value: "off"))
 
-    assert_selector("input[type='hidden'][name='user[subscribed]'][value='off']", visible: false)
+    assert_selector("input[type='hidden'][name='user[subscribed]'][value='off']", visible: :all)
   end
 
   def test_sets_value

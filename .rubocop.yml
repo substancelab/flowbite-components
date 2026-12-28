@@ -5,6 +5,7 @@ plugins:
   - standard-custom
   - standard-performance
   - rubocop-capybara
+  - rubocop-minitest
   - rubocop-performance
   - rubocop-view_component
 
@@ -22,7 +23,13 @@ ViewComponent/ComponentSuffix:
 ViewComponent/PreferPrivateMethods:
   Enabled: false
 
+# Our component tests often render once and assert several aspects of the
+# output.
+Minitest/MultipleAssertions:
+  Max: 6
+
 # rubocop-view_component requires the project index for ancestry-based class
 # detection.
 AllCops:
+  NewCops: enable
   UseProjectIndex: true
