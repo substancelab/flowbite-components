@@ -20,3 +20,8 @@ ViewComponent/ComponentSuffix:
 # and composability.
 ViewComponent/PreferPrivateMethods:
   Enabled: false
+
+# rubocop-view_component requires the project index for ancestry-based class
+# detection.
+AllCops:
+  UseProjectIndex: true
