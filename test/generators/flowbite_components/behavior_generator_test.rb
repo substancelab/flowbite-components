@@ -41,7 +41,7 @@ class FlowbiteComponents::Generators::BehaviorGeneratorTest < Rails::Generators:
     output = run_generator ["dropdown"]
 
     assert_match(/bin\/importmap pin @floating-ui\/dom/, output)
-    assert_no_match(/stimulus-use/, output)
+    refute_match(/stimulus-use/, output)
   end
 
   def test_mentions_all_dependencies_once
@@ -53,7 +53,7 @@ class FlowbiteComponents::Generators::BehaviorGeneratorTest < Rails::Generators:
   def test_mentions_no_dependencies_for_drawer
     output = run_generator ["drawer"]
 
-    assert_no_match(/importmap pin/, output)
+    refute_match(/importmap pin/, output)
     assert_match(/bin\/rails stimulus:manifest:update/, output)
   end
 

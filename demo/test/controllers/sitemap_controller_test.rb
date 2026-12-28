@@ -22,7 +22,7 @@ class SitemapControllerTest < ActionDispatch::IntegrationTest
   test "includes doc page urls" do
     get "/sitemap.xml"
 
-    Page.all.each do |page|
+    Page.all.each do |page| # rubocop:disable Rails/FindEach -- Page is a Decant collection, not ActiveRecord
       assert_includes response.body, docs_page_url(page.slug)
     end
   end

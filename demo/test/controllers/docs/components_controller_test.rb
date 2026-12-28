@@ -41,7 +41,7 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
   test "renders the example preview in the OG Kit template" do
     get docs_component_path("Flowbite::Button")
 
-    template = Nokogiri::HTML(response.body).at_css("template[data-og-template]")
+    template = response.parsed_body.at_css("template[data-og-template]")
 
     assert_includes template.inner_html, "<button"
   end
@@ -49,7 +49,7 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
   test "renders the logo in the OG Kit template" do
     get docs_component_path("Flowbite::Button")
 
-    template = Nokogiri::HTML(response.body).at_css("template[data-og-template]")
+    template = response.parsed_body.at_css("template[data-og-template]")
 
     assert template.at_css("svg[data-og-logo]")
   end

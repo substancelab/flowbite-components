@@ -7,6 +7,7 @@ plugins:
   - rubocop-capybara
   - rubocop-minitest
   - rubocop-performance
+  - rubocop-rails
   - rubocop-view_component
 
 inherit_gem:
@@ -27,6 +28,26 @@ ViewComponent/PreferPrivateMethods:
 # output.
 Minitest/MultipleAssertions:
   Max: 6
+
+# Generated binstubs
+Rails:
+  Exclude:
+    - demo/bin/*
+
+# The gem's Rakefile does not load a Rails application.
+Rails/RakeEnvironment:
+  Exclude:
+    - Rakefile
+
+# Lookbook's preview collection has a find_by_preview_class method; it is not
+# an ActiveRecord dynamic finder.
+Rails/DynamicFindBy:
+  AllowedMethods:
+    - find_by_preview_class
+
+# Our component tests are plain Minitest::Test, where assert_not is unavailable.
+Rails/RefuteMethods:
+  EnforcedStyle: refute
 
 # rubocop-view_component requires the project index for ancestry-based class
 # detection.

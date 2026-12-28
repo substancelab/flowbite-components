@@ -149,7 +149,7 @@ module Flowbite
       @id = id
       @label = label
       @placement = placement&.to_sym
-      if @placement && !PLACEMENTS.include?(@placement)
+      if @placement && PLACEMENTS.exclude?(@placement)
         raise ArgumentError, "Unsupported placement #{placement.inspect}, expected one of #{PLACEMENTS.inspect}"
       end
       @class = Array.wrap(binding.local_variable_get(:class))
