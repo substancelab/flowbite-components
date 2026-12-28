@@ -4,6 +4,7 @@ require:
 plugins:
   - standard-custom
   - standard-performance
+  - rubocop-capybara
   - rubocop-performance
   - rubocop-view_component
 

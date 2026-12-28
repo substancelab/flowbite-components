@@ -18,6 +18,7 @@ gem "minitest"
 gem "herb"
 gem "rubocop-view_component", require: false
 gem "rubocop", require: false
+gem "rubocop-capybara", require: false
 gem "standard", require: false
 
 # Documentation site
