@@ -8,6 +8,7 @@ plugins:
   - rubocop-minitest
   - rubocop-performance
   - rubocop-rails
+  - rubocop-rake
   - rubocop-view_component
 
 inherit_gem:
