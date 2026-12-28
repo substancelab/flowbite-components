@@ -6,7 +6,7 @@ class Flowbite::Input::DateTimeTest < Minitest::Test
   include ViewComponent::TestHelpers
 
   def setup
-    @book = Book.new(title: "The Great Gatsby", author: "F. Scott Fitzgerald", published_at: Time.new(1925, 4, 10, 12, 0, 0))
+    @book = Book.new(title: "The Great Gatsby", author: "F. Scott Fitzgerald", published_at: Time.utc(1925, 4, 10, 12, 0, 0))
     @view_context = ActionController::Base.new.view_context
     @form = ActionView::Helpers::FormBuilder.new(:book, @book, @view_context, {})
   end

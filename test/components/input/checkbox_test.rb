@@ -64,13 +64,13 @@ class Flowbite::Input::CheckboxTest < Minitest::Test
   def test_renders_a_hidden_input_for_the_unchecked_case
     render_inline(Flowbite::Input::Checkbox.new(form: @form, attribute: :subscribed, options: {"data-controller": "checkbox"}))
 
-    assert_selector("input[type='hidden'][name='user[subscribed]'][value='0']", visible: false)
+    assert_selector("input[type='hidden'][name='user[subscribed]'][value='0']", visible: :all)
   end
 
   def test_renders_a_hidden_input_for_the_unchecked_case_with_unchecked_value
     render_inline(Flowbite::Input::Checkbox.new(form: @form, attribute: :subscribed, unchecked_value: "off"))
 
-    assert_selector("input[type='hidden'][name='user[subscribed]'][value='off']", visible: false)
+    assert_selector("input[type='hidden'][name='user[subscribed]'][value='off']", visible: :all)
   end
 
   def test_replaces_class_attribute_with_options_class

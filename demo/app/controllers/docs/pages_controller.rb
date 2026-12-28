@@ -8,7 +8,7 @@ module Docs
     end
 
     def show
-      @page = Page.find(params[:slug])
+      @page = Page.find(params.expect(:slug))
       raise ActiveRecord::RecordNotFound if @page.nil?
 
       @next_page = next_page(@page)

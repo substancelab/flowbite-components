@@ -21,7 +21,7 @@ module FormattingHelper
     # based on the specified markup format.
     def html_markup_markdown(content)
       return "" unless content
-      return "" unless content.strip.present?
+      return "" if content.strip.blank?
 
       output = Kramdown::Document.new(content, input: "GFM", syntax_highlighter: nil).to_html
       view_context.highlight_code_blocks(remove_line_breaks(output))
@@ -64,12 +64,12 @@ module FormattingHelper
       content,
       code_object: code_object,
       view_context: self
-    ).render.html_safe
+    ).render.html_safe # rubocop:disable Rails/OutputSafety -- renders our own YARD docstrings
     auto_link(html)
   end
 
   def render_markdown(content)
-    highlight_code_blocks(Kramdown::Document.new(content, input: "GFM", syntax_highlighter: nil).to_html).html_safe
+    highlight_code_blocks(Kramdown::Document.new(content, input: "GFM", syntax_highlighter: nil).to_html).html_safe # rubocop:disable Rails/OutputSafety -- renders our own Markdown content
   end
 
   # Renders source as a syntax highlighted code block, formatted like the
