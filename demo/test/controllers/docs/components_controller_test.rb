@@ -74,4 +74,10 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "nav[aria-label='Breadcrumb']", count: 0
   end
+
+  test "lists classes in the namespace by name" do
+    get docs_component_path("Flowbite::Sidebar")
+
+    assert_select "a[href=?]", docs_component_path("Flowbite::Sidebar::Item"), text: "Item"
+  end
 end

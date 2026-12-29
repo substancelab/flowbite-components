@@ -72,7 +72,7 @@
         Open-source library of over 600+ UI components, sections, and pages.
       </p>
 
-      <%= link_to("https://flowbite.com/", class: "inline-flex font-medium items-center text-fg-brand hover:underline") do %>
+      <%= render(Flowbite::Link.new(href: "https://flowbite.com/", class: ["inline-flex", "items-center"])) do %>
         Flowbite documentation
         <svg
           aria-hidden="true"
@@ -115,7 +115,7 @@
         directly in your markup.
       </p>
 
-      <%= link_to("https://tailwindcss.com", class: "inline-flex font-medium items-center text-fg-brand hover:underline") do %>
+      <%= render(Flowbite::Link.new(href: "https://tailwindcss.com", class: ["inline-flex", "items-center"])) do %>
         Tailwind CSS documentation
         <svg
           aria-hidden="true"
@@ -169,7 +169,7 @@
         Reusable, testable &amp; encapsulated view components for Ruby on Rails.
       </p>
 
-      <%= link_to("https://viewcomponent.org", class: "inline-flex font-medium items-center text-fg-brand hover:underline") do %>
+      <%= render(Flowbite::Link.new(href: "https://viewcomponent.org", class: ["inline-flex", "items-center"])) do %>
         ViewComponent documentation
         <svg
           aria-hidden="true"
