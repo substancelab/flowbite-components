@@ -256,9 +256,19 @@
       <section>
         <%= render(Docs::Headline::H3.new) { "Slots" } %>
 
-        <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+        <div
+          class="
+            relative overflow-x-auto bg-neutral-primary-soft shadow-xs
+            rounded-base border border-default
+          "
+        >
           <table class="w-full text-sm text-left rtl:text-right text-body">
-            <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+            <thead
+              class="
+                text-sm text-body bg-neutral-secondary-soft border-b
+                rounded-base border-default
+              "
+            >
               <tr>
                 <th class="px-6 py-3 font-medium" scope="col">Slot</th>
                 <th class="px-6 py-3 font-medium" scope="col">Type</th>
@@ -269,7 +279,13 @@
             <tbody>
               <% @viewcomponent_slots.each do |slot_tag| %>
                 <tr class="bg-neutral-primary border-b border-default last:border-b-0">
-                  <th class="px-6 py-4 font-medium text-heading whitespace-nowrap align-top" scope="row">
+                  <th
+                    class="
+                      px-6 py-4 font-medium text-heading whitespace-nowrap
+                      align-top
+                    "
+                    scope="row"
+                  >
                     <code><%= slot_tag.name %></code>
                   </th>
 
@@ -298,9 +314,19 @@
 
         <% if @constructor_arguments.any? %>
           <%= render(Docs::Headline::H4.new) { "Parameters" } %>
-          <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+          <div
+            class="
+              relative overflow-x-auto bg-neutral-primary-soft shadow-xs
+              rounded-base border border-default
+            "
+          >
             <table class="w-full text-sm text-left rtl:text-right text-body">
-              <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+              <thead
+                class="
+                  text-sm text-body bg-neutral-secondary-soft border-b
+                  rounded-base border-default
+                "
+              >
                 <tr>
                   <th class="px-6 py-3 font-medium" scope="col">Parameter</th>
                   <th class="px-6 py-3 font-medium" scope="col">Type</th>
@@ -311,7 +337,13 @@
               <tbody>
                 <% @constructor_arguments.each do |param| %>
                   <tr class="bg-neutral-primary border-b border-default last:border-b-0">
-                    <th class="px-6 py-4 font-medium text-heading whitespace-nowrap align-top" scope="row">
+                    <th
+                      class="
+                        px-6 py-4 font-medium text-heading whitespace-nowrap
+                        align-top
+                      "
+                      scope="row"
+                    >
                       <code><%= param.name %></code>
                     </th>
 
