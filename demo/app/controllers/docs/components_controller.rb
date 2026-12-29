@@ -27,6 +27,20 @@ module Docs
 
     private
 
+    # Returns the namespaces containing the current code object, outermost
+    # first, ie [Flowbite, Flowbite::Sidebar] for Flowbite::Sidebar::Item.
+    #
+    # @return [Array<YARD::CodeObjects::NamespaceObject>]
+    helper_method def breadcrumb_namespaces
+      namespaces = []
+      namespace = @code_object.namespace
+      until namespace.nil? || namespace.root?
+        namespaces.unshift(namespace)
+        namespace = namespace.namespace
+      end
+      namespaces
+    end
+
     helper_method def all_components
       return @all_components if @all_components
 

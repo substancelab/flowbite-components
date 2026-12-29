@@ -59,4 +59,19 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "template[data-og-template]"
   end
+
+  test "renders a breadcrumb trail of the namespaces" do
+    get docs_component_path("Flowbite::Breadcrumb::Item")
+
+    assert_select "nav[aria-label='Breadcrumb'] li", count: 3
+    assert_select "nav[aria-label='Breadcrumb'] a[href=?]", docs_component_path("Flowbite"), text: "Flowbite"
+    assert_select "nav[aria-label='Breadcrumb'] a[href=?]", docs_component_path("Flowbite::Breadcrumb"), text: "Breadcrumb"
+    assert_select "nav[aria-label='Breadcrumb'] li[aria-current='page']", text: "Item"
+  end
+
+  test "omits the breadcrumb for top level namespaces" do
+    get docs_component_path("Flowbite")
+
+    assert_select "nav[aria-label='Breadcrumb']", count: 0
+  end
 end

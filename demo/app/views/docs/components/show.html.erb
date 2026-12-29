@@ -161,6 +161,21 @@
   </nav>
 
   <main class="py-4 flex-1 space-y-8">
+    <% if breadcrumb_namespaces.any? %>
+      <%= render(Flowbite::Breadcrumb.new) do |breadcrumb| %>
+        <% breadcrumb_namespaces.each_with_index do |namespace, index| %>
+          <% breadcrumb.with_item do %>
+            <% item_class = index.zero? ? Flowbite::Breadcrumb::Item::First : Flowbite::Breadcrumb::Item %>
+            <%= render(item_class.new(href: docs_component_path(namespace.path))) { namespace.name.to_s } %>
+          <% end %>
+        <% end %>
+
+        <% breadcrumb.with_item do %>
+          <%= render(Flowbite::Breadcrumb::Item::Current.new) { @code_object.name.to_s } %>
+        <% end %>
+      <% end %>
+    <% end %>
+
     <%= render(Docs::Headline::H1.new) { @code_object.path } %>
 
     <section class="format dark:format-invert">
