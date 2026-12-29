@@ -6,7 +6,7 @@ one:
   company: MyString
   phone_number: MyString
   website_url: MyString
-  unique_visitor: 1
+  unique_visitors: 1
   email: MyString
   password: MyString
   confirmation: false
@@ -17,7 +17,7 @@ two:
   company: MyString
   phone_number: MyString
   website_url: MyString
-  unique_visitor: 1
+  unique_visitors: 1
   email: MyString
   password: MyString
   confirmation: false
