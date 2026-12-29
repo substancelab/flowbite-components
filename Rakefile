@@ -11,10 +11,10 @@ Minitest::TestTask.create
 # Create :rubocop tasks
 RuboCop::RakeTask.new
 
-task default: [:test, :lint, "herb:format:check"]
+task default: [:test, :lint]
 
 desc "Verify code style and formatting of Ruby, ERB, and JavaScript files"
-task lint: ["rubocop", "herb:lint", "js:lint"]
+task lint: ["rubocop", "herb:lint", "herb:format:check", "js:lint"]
 
 namespace :docs do
   desc "Refresh YARD documentation registry for the documentation site"

@@ -5,8 +5,8 @@
     "standard": "^17.1.2"
   },
   "scripts": {
-    "herb:format": "herb-format",
-    "herb:format:check": "herb-format --check",
+    "herb:format": "herb-format .",
+    "herb:format:check": "herb-format --check .",
     "herb:lint": "herb-lint",
     "js:lint": "standard 'app/javascript/**/*.js'",
     "js:lint:fix": "standard --fix 'app/javascript/**/*.js'"
