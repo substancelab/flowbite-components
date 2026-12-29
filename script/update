@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#
+# Bring the local development environment up to date, typically after a
+# `git pull`.
+#
+# The gem's Gemfile.lock is not checked in, so CI always resolves the latest
+# versions allowed by the Gemfile. We run `bundle update` to match that. All
+# other lockfiles are committed, so we install exactly what they specify.
+
+set -euo pipefail
+IFS=$'\n\t'
+
+cd "$(dirname "$0")/.."
+
+echo "==> Updating Ruby gems for the gem (Gemfile.lock is not committed)"
+bundle update --all
+
+echo "==> Installing npm packages for the gem"
+npm install
+
+echo "==> Installing Ruby gems for the demo app"
+(cd demo && bundle install)
+
+echo "==> Installing npm packages for the demo app"
+(cd demo && npm install)
+
+echo "==> Done"
