@@ -27,6 +27,16 @@ module Flowbite
       warning: ["border", "border-warning-subtle"]
     }.freeze
 
+    # Only applied when the badge is rendered as a link.
+    HOVER_CLASSES = {
+      alternative: ["hover:bg-neutral-secondary-medium"],
+      brand: ["hover:bg-brand-soft"],
+      danger: ["hover:bg-danger-medium"],
+      gray: ["hover:bg-neutral-tertiary-medium"],
+      success: ["hover:bg-success-medium"],
+      warning: ["hover:bg-warning-medium"]
+    }.freeze
+
     class << self
       def classes(size: :default, state: :default, style: :brand)
         styles.fetch(style).fetch(state) + sizes.fetch(size)
@@ -40,22 +50,22 @@ module Flowbite
       def styles
         Flowbite::Styles.from_hash({
           alternative: {
-            default: ["bg-neutral-primary-soft", "hover:bg-neutral-secondary-medium", "rounded", "text-heading"]
+            default: ["bg-neutral-primary-soft", "rounded", "text-heading"]
           },
           brand: {
-            default: ["bg-brand-softer", "hover:bg-brand-soft", "rounded", "text-fg-brand-strong"]
+            default: ["bg-brand-softer", "rounded", "text-fg-brand-strong"]
           },
           danger: {
-            default: ["bg-danger-soft", "hover:bg-danger-medium", "rounded", "text-fg-danger-strong"]
+            default: ["bg-danger-soft", "rounded", "text-fg-danger-strong"]
           },
           gray: {
-            default: ["bg-neutral-secondary-medium", "hover:bg-neutral-tertiary-medium", "rounded", "text-heading"]
+            default: ["bg-neutral-secondary-medium", "rounded", "text-heading"]
           },
           success: {
-            default: ["bg-success-soft", "hover:bg-success-medium", "rounded", "text-fg-success-strong"]
+            default: ["bg-success-soft", "rounded", "text-fg-success-strong"]
           },
           warning: {
-            default: ["bg-warning-soft", "hover:bg-warning-medium", "rounded", "text-fg-warning"]
+            default: ["bg-warning-soft", "rounded", "text-fg-warning"]
           }
         }.freeze)
       end
@@ -99,6 +109,7 @@ module Flowbite
     def classes
       result = self.class.classes(size: @size, state: :default, style: @style)
       result += BORDER_CLASSES.fetch(@style) if bordered?
+      result += HOVER_CLASSES.fetch(@style) if link?
       result += ["inline-flex", "items-center"] if dot?
       result + @class
     end

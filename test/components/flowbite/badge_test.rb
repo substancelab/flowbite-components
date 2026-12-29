@@ -104,6 +104,30 @@ class Flowbite::BadgeTest < Minitest::Test
     assert_selector("a.hover\\:bg-brand-soft")
   end
 
+  def test_link_badge_has_hover_style_matching_style
+    render_inline(Flowbite::Badge.new(href: "/path", style: :danger)) { "Badge" }
+
+    assert_selector("a.hover\\:bg-danger-medium")
+  end
+
+  def test_non_link_badge_has_no_hover_style
+    render_inline(Flowbite::Badge.new) { "Badge" }
+
+    assert_no_selector("[class*='hover:']")
+  end
+
+  def test_non_link_pill_badge_has_no_hover_style
+    render_inline(Flowbite::Badge::Pill.new) { "Badge" }
+
+    assert_no_selector("[class*='hover:']")
+  end
+
+  def test_link_pill_badge_has_hover_style
+    render_inline(Flowbite::Badge::Pill.new(href: "/path")) { "Badge" }
+
+    assert_selector("a.rounded-full.hover\\:bg-brand-soft")
+  end
+
   def test_renders_as_span_without_href
     render_inline(Flowbite::Badge.new) { "Badge" }
 

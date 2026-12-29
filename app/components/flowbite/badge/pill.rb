@@ -14,22 +14,22 @@ module Flowbite
         def styles
           Flowbite::Styles.from_hash({
             alternative: {
-              default: ["bg-neutral-primary-soft", "hover:bg-neutral-secondary-medium", "rounded-full", "text-heading"]
+              default: ["bg-neutral-primary-soft", "rounded-full", "text-heading"]
             },
             brand: {
-              default: ["bg-brand-softer", "hover:bg-brand-soft", "rounded-full", "text-fg-brand-strong"]
+              default: ["bg-brand-softer", "rounded-full", "text-fg-brand-strong"]
             },
             danger: {
-              default: ["bg-danger-soft", "hover:bg-danger-medium", "rounded-full", "text-fg-danger-strong"]
+              default: ["bg-danger-soft", "rounded-full", "text-fg-danger-strong"]
             },
             gray: {
-              default: ["bg-neutral-secondary-medium", "hover:bg-neutral-tertiary-medium", "rounded-full", "text-heading"]
+              default: ["bg-neutral-secondary-medium", "rounded-full", "text-heading"]
             },
             success: {
-              default: ["bg-success-soft", "hover:bg-success-medium", "rounded-full", "text-fg-success-strong"]
+              default: ["bg-success-soft", "rounded-full", "text-fg-success-strong"]
             },
             warning: {
-              default: ["bg-warning-soft", "hover:bg-warning-medium", "rounded-full", "text-fg-warning"]
+              default: ["bg-warning-soft", "rounded-full", "text-fg-warning"]
             }
           }.freeze)
         end
