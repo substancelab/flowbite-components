@@ -169,22 +169,22 @@
     <footer class="max-w-screen-xl mx-auto mt-28 px-5 py-5 flex border-t-2 border-default">
       <div class="space-y-5">
         <div class="flex space-x-5">
-          <%= link_to("GitHub", "https://github.com/substancelab/flowbite-components") %>
-          <%= link_to("RubyGems", "https://rubygems.org/gems/flowbite-components") %>
-          <%= link_to("RubyDoc documentation", "https://www.rubydoc.info/gems/flowbite-components/") %>
+          <%= render(Flowbite::Link.new(href: "https://github.com/substancelab/flowbite-components")) { "GitHub" } %>
+          <%= render(Flowbite::Link.new(href: "https://rubygems.org/gems/flowbite-components")) { "RubyGems" } %>
+          <%= render(Flowbite::Link.new(href: "https://www.rubydoc.info/gems/flowbite-components/")) { "RubyDoc documentation" } %>
         </div>
 
         <div>
           Licensed under the
-          <%= link_to("MIT License", "https://github.com/substancelab/flowbite-components/blob/main/LICENSE") %>,
+          <%= render(Flowbite::Link.new(href: "https://github.com/substancelab/flowbite-components/blob/main/LICENSE")) { "MIT License" } %>,
           except where otherwise stated
         </div>
 
         <div>
           The Flowbite name and logos are trademarks of
-          <%= link_to("Bergside Inc", "https://flowbite.com/brand/") %>. The
-          Tailwind name and logos are trademarks of
-          <%= link_to("Tailwind Labs Inc", "https://tailwindcss.com/brand") %>.
+          <%= render(Flowbite::Link.new(href: "https://flowbite.com/brand/")) { "Bergside Inc" } %>.
+          The Tailwind name and logos are trademarks of
+          <%= render(Flowbite::Link.new(href: "https://tailwindcss.com/brand")) { "Tailwind Labs Inc" } %>.
         </div>
       </div>
     </footer>

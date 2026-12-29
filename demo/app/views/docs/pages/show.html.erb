@@ -25,13 +25,13 @@
     <div class="flex justify-between">
       <% if @previous_page %>
         <div class="mt-8">
-          <%= link_to "← #{@previous_page.title}", docs_page_path(@previous_page.slug), class: "text-blue-600 hover:underline" %>
+          <%= render(Flowbite::Link.new(href: docs_page_path(@previous_page.slug))) { "← #{@previous_page.title}" } %>
         </div>
       <% end %>
 
       <% if @next_page %>
         <div class="mt-8">
-          <%= link_to "#{@next_page.title} →", docs_page_path(@next_page.slug), class: "text-blue-600 hover:underline" %>
+          <%= render(Flowbite::Link.new(href: docs_page_path(@next_page.slug))) { "#{@next_page.title} →" } %>
         </div>
       <% end %>
     </div>

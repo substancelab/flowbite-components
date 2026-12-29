@@ -161,6 +161,21 @@
   </nav>
 
   <main class="py-4 flex-1 space-y-8">
+    <% if breadcrumb_namespaces.any? %>
+      <%= render(Flowbite::Breadcrumb.new) do |breadcrumb| %>
+        <% breadcrumb_namespaces.each_with_index do |namespace, index| %>
+          <% breadcrumb.with_item do %>
+            <% item_class = index.zero? ? Flowbite::Breadcrumb::Item::First : Flowbite::Breadcrumb::Item %>
+            <%= render(item_class.new(href: docs_component_path(namespace.path))) { namespace.name.to_s } %>
+          <% end %>
+        <% end %>
+
+        <% breadcrumb.with_item do %>
+          <%= render(Flowbite::Breadcrumb::Item::Current.new) { @code_object.name.to_s } %>
+        <% end %>
+      <% end %>
+    <% end %>
+
     <%= render(Docs::Headline::H1.new) { @code_object.path } %>
 
     <section class="format dark:format-invert">
@@ -230,7 +245,7 @@
         <ul class="list-disc list-inside space-y-2">
           <% @child_classes.each do |subclass| %>
             <li>
-              <%= link_to subclass.name, docs_component_path(:id => subclass.path), class: "text-blue-600 hover:underline" %>
+              <%= render(Flowbite::Link.new(href: docs_component_path(:id => subclass.path))) { subclass.name.to_s } %>
             </li>
           <% end %>
         </ul>
@@ -241,21 +256,53 @@
       <section>
         <%= render(Docs::Headline::H3.new) { "Slots" } %>
 
-        <table>
-          <% @viewcomponent_slots.each do |slot_tag| %>
-            <tr>
-              <th class="pt-4 text-left align-top" scope="col">
-                <strong><code><%= slot_tag.name %></code></strong>
-              </th>
+        <div
+          class="
+            relative overflow-x-auto bg-neutral-primary-soft shadow-xs
+            rounded-base border border-default
+          "
+        >
+          <table class="w-full text-sm text-left rtl:text-right text-body">
+            <thead
+              class="
+                text-sm text-body bg-neutral-secondary-soft border-b
+                rounded-base border-default
+              "
+            >
+              <tr>
+                <th class="px-6 py-3 font-medium" scope="col">Slot</th>
+                <th class="px-6 py-3 font-medium" scope="col">Type</th>
+                <th class="px-6 py-3 font-medium" scope="col">Description</th>
+              </tr>
+            </thead>
 
-              <td class="pt-4 align-top ps-4">
-                <%= (slot_tag.types || []).join(", ") %>
-              </td>
+            <tbody>
+              <% @viewcomponent_slots.each do |slot_tag| %>
+                <tr class="bg-neutral-primary border-b border-default last:border-b-0">
+                  <th
+                    class="
+                      px-6 py-4 font-medium text-heading whitespace-nowrap
+                      align-top
+                    "
+                    scope="row"
+                  >
+                    <code><%= slot_tag.name %></code>
+                  </th>
 
-              <td class="pt-4 align-top ps-4"><%= slot_tag.text %></td>
-            </tr>
-          <% end %>
-        </table>
+                  <td class="px-6 py-4 align-top">
+                    <div class="flex flex-wrap gap-1">
+                      <% (slot_tag.types || []).each do |type| %>
+                        <%= render(Flowbite::Badge.new(class: "font-mono", style: :gray)) { type } %>
+                      <% end %>
+                    </div>
+                  </td>
+
+                  <td class="px-6 py-4 align-top"><%= slot_tag.text %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
       </section>
     <% end %>
 
@@ -267,21 +314,53 @@
 
         <% if @constructor_arguments.any? %>
           <%= render(Docs::Headline::H4.new) { "Parameters" } %>
-          <table>
-            <% @constructor_arguments.each do |param| %>
-              <tr>
-                <th class="pt-4 text-left align-top" scope="col">
-                  <strong><code><%= param.name %></code></strong>
-                </th>
+          <div
+            class="
+              relative overflow-x-auto bg-neutral-primary-soft shadow-xs
+              rounded-base border border-default
+            "
+          >
+            <table class="w-full text-sm text-left rtl:text-right text-body">
+              <thead
+                class="
+                  text-sm text-body bg-neutral-secondary-soft border-b
+                  rounded-base border-default
+                "
+              >
+                <tr>
+                  <th class="px-6 py-3 font-medium" scope="col">Parameter</th>
+                  <th class="px-6 py-3 font-medium" scope="col">Type</th>
+                  <th class="px-6 py-3 font-medium" scope="col">Description</th>
+                </tr>
+              </thead>
 
-                <td class="pt-4 align-top ps-4">
-                  <%= (param.types || []).join(", ") %>
-                </td>
+              <tbody>
+                <% @constructor_arguments.each do |param| %>
+                  <tr class="bg-neutral-primary border-b border-default last:border-b-0">
+                    <th
+                      class="
+                        px-6 py-4 font-medium text-heading whitespace-nowrap
+                        align-top
+                      "
+                      scope="row"
+                    >
+                      <code><%= param.name %></code>
+                    </th>
 
-                <td class="pt-4 align-top ps-4"><%= param.text %></td>
-              </tr>
-            <% end %>
-          </table>
+                    <td class="px-6 py-4 align-top">
+                      <div class="flex flex-wrap gap-1">
+                        <% (param.types || []).each do |type| %>
+                          <%= render(Flowbite::Badge.new(class: "font-mono", style: :gray)) { type } %>
+                        <% end %>
+                      </div>
+                    </td>
+
+                    <td class="px-6 py-4 align-top"><%= param.text %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
         <% end %>
       </section>
     <% end %>
