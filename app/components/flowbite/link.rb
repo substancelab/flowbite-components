@@ -6,6 +6,13 @@ module Flowbite
   #
   # Use this component to add default styles to an inline link element.
   #
+  # The link text is the component's content, which must be a String. Rails
+  # discards non-String block return values, so a block that returns a Symbol
+  # or nil leaves the link without content, and `link_to` falls back to using
+  # the href as the text. Call `to_s` on such values:
+  #
+  #   render(Flowbite::Link.new(href: path)) { klass.name.to_s }
+  #
   # @lookbook_embed LinkPreview
   class Link < ViewComponent::Base
     attr_reader :href, :options
