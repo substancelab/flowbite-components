@@ -264,7 +264,11 @@
               </th>
 
               <td class="pt-4 align-top ps-4">
-                <%= (slot_tag.types || []).join(", ") %>
+                <div class="flex flex-wrap gap-1">
+                  <% (slot_tag.types || []).each do |type| %>
+                    <%= render(Flowbite::Badge.new(class: "font-mono", style: :gray)) { type } %>
+                  <% end %>
+                </div>
               </td>
 
               <td class="pt-4 align-top ps-4"><%= slot_tag.text %></td>
@@ -290,7 +294,11 @@
                 </th>
 
                 <td class="pt-4 align-top ps-4">
-                  <%= (param.types || []).join(", ") %>
+                  <div class="flex flex-wrap gap-1">
+                    <% (param.types || []).each do |type| %>
+                      <%= render(Flowbite::Badge.new(class: "font-mono", style: :gray)) { type } %>
+                    <% end %>
+                  </div>
                 </td>
 
                 <td class="pt-4 align-top ps-4"><%= param.text %></td>

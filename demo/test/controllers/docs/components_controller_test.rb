@@ -80,4 +80,11 @@ class Docs::ComponentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "a[href=?]", docs_component_path("Flowbite::Sidebar::Item"), text: "Item"
   end
+
+  test "renders parameter types as badges" do
+    get docs_component_path("Flowbite::Badge")
+
+    assert_select "td span.font-mono", text: "Boolean"
+    assert_select "td span.font-mono", text: "Array<String>"
+  end
 end
