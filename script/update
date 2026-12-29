@@ -16,12 +16,12 @@ echo "==> Updating Ruby gems for the gem (Gemfile.lock is not committed)"
 bundle update --all
 
 echo "==> Installing npm packages for the gem"
-npm install
+npm ci
 
 echo "==> Installing Ruby gems for the demo app"
 (cd demo && bundle install)
 
 echo "==> Installing npm packages for the demo app"
-(cd demo && npm install)
+(cd demo && npm ci)
 
 echo "==> Done"
